@@ -48,7 +48,7 @@ get_header();
 						'name'  => 'Weld VR',
 						'slug'  => 'weld-vr',
 						'tag'   => 'Formazione professionale alla saldatura in VR',
-						'color' => '#69ceeb',
+						'color' => '#54b5c5',
 					),
 					array(
 						'img'   => 'hero-forklift-vr.webp',
@@ -57,7 +57,7 @@ get_header();
 						'name'  => 'Forklift VR',
 						'slug'  => 'forklift-vr',
 						'tag'   => 'Addestramento immersivo per carrellisti',
-						'color' => '#f2b90d',
+						'color' => '#F2C300',
 					),
 					array(
 						'img'   => 'hero-firefighter-vr.webp',
@@ -75,7 +75,7 @@ get_header();
 						'name'  => 'Electro VR',
 						'slug'  => 'electro-vr',
 						'tag'   => 'Addestramento immersivo per operatori su impianti elettrici',
-						'color' => '#f7971e',
+						'color' => '#CC5221',
 					),
 					array(
 						'img'   => 'hero-crane-vr.webp',
@@ -84,16 +84,13 @@ get_header();
 						'name'  => 'Crane VR',
 						'slug'  => 'crane-vr',
 						'tag'   => 'Addestramento immersivo per operatori di gru',
-						'color' => '#f89520',
-						// Horizontal position of the person in the photo (0-1): the slide
-						// is framed on them, not on the middle of the picture.
-						'focus' => 0.27,
+						'color' => '#F89520',
 					),
 				);
 				foreach ( $immensive_slides as $i => $slide ) :
 					?>
 					<article
-						class="ih-slide<?php echo 0 === $i ? ' is-active' : ''; ?><?php echo isset( $slide['focus'] ) ? ' ih-slide--focus' : ''; ?>"
+						class="ih-slide<?php echo 0 === $i ? ' is-active' : ''; ?><?php echo ! empty( $slide['full'] ) ? ' ih-slide--full' : ''; ?>"
 						data-index="<?php echo (int) $i; ?>"
 						data-color="<?php echo esc_attr( $slide['color'] ); ?>"
 						style="--c:<?php echo esc_attr( $slide['color'] ); ?><?php echo isset( $slide['focus'] ) ? ';--fx:' . esc_attr( $slide['focus'] ) : ''; ?>"

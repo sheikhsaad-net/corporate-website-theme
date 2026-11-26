@@ -13,3 +13,16 @@ function schedule(){if(!pending){pending=true;requestAnimationFrame(update);}}wi
 document.querySelectorAll('.ih-reveal').forEach(el=>el.classList.add('is-visible'));
 })();
 
+
+/* Mission: metaverse parallax */
+(()=>{
+const scene=document.querySelector('.metaverse-scene');if(!scene)return;
+const plane=scene.querySelector('.metaverse-parallax'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+let tx=0,ty=0,x=0,y=0,raf=0,last=0,light=0,aim=0;
+function draw(now){raf=0;const dt=Math.min((now-last)/1000||.016,.05);last=now;const k=1-Math.exp(-dt*6);x+=(tx-x)*k;y+=(ty-y)*k;light+=(aim-light)*k;plane.style.transform=`rotateX(${-y*4}deg) rotateY(${x*5}deg) translate3d(${x*6}px,${y*4}px,0)`;scene.style.setProperty('--world-light',light.toFixed(3));scene.style.setProperty('--world-x',`${50+x*25}%`);scene.style.setProperty('--world-y',`${45+y*20}%`);if(Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(aim-light)>.002)raf=requestAnimationFrame(draw);}
+function start(){if(!raf){last=performance.now();raf=requestAnimationFrame(draw);}}
+scene.addEventListener('pointermove',e=>{if(reduced.matches||e.pointerType==='touch')return;const b=scene.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-b.left)/b.width*2-1));ty=Math.max(-1,Math.min(1,(e.clientY-b.top)/b.height*2-1));aim=1;start();},{passive:true});
+scene.addEventListener('pointerleave',()=>{tx=ty=aim=0;start();});
+reduced.addEventListener('change',()=>{cancelAnimationFrame(raf);raf=0;tx=ty=x=y=aim=light=0;plane.style.transform='none';scene.style.setProperty('--world-light','0');});
+new IntersectionObserver(entries=>{scene.classList.toggle('is-offscreen',!entries[0].isIntersecting);scene.querySelectorAll('.metaverse-float,.metaverse-shadow,.metaverse-dust i').forEach(e=>e.style.animationPlayState=entries[0].isIntersecting?'running':'paused');},{threshold:.01}).observe(scene);
+})();

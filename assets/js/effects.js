@@ -517,37 +517,93 @@
 		});
 	})();
 
-	/* ---- 6. Header turns light over light sections (services-side pages) ----
-	   Same rule as the approved prototype: the section under the header line
-	   (45px from the top) decides; light backgrounds get the light glass bar
-	   with dark text (.ih-header.is-over-light in homepage.css). */
+	/* ---- 6. Header colours follow the background under it (all pages) ----
+	   Samples what is painted just under the header line (three points across
+	   the bar, skipping the header itself and fixed overlays): a light
+	   background gives the light glass bar with dark logo and menu text
+	   (.ih-header.is-over-light in homepage.css), anything else (dark colour,
+	   photo, video, unknown) keeps the white logo and text. */
 	(function () {
 		var header = document.getElementById('ih-header');
-		var main = document.querySelector('main.svz');
-		if (!header || !main) { return; }
-		var sections = Array.prototype.slice.call(main.children).filter(function (el) { return el.tagName === 'SECTION'; });
+		if (!header || document.querySelector('.ih--legal')) { return; }
 		var pending = false;
+		function lum(r, g, b) { return r * 0.2126 + g * 0.7152 + b * 0.0722; }
+		/* Background pictures: tone of the picture's own backdrop (the top rows of a
+		   24x24 downscale), not of the product shown on it. Cached per URL; while an
+		   image is still loading (or can't be read) it counts as dark. */
+		var tones = {};
+		function edgeTone(url) {
+			if (!url) { return 'dark'; }
+			if (tones[url]) { return tones[url] === 'pending' ? 'dark' : tones[url]; }
+			tones[url] = 'pending';
+			var im = new Image();
+			im.onload = function () {
+				var t = 'dark';
+				try {
+					var c = document.createElement('canvas');
+					c.width = 24; c.height = 24;
+					var x = c.getContext('2d');
+					x.drawImage(im, 0, 0, 24, 24);
+					var d = x.getImageData(0, 0, 24, 2).data, sum = 0, n = 0;
+					for (var i = 0; i < d.length; i += 4) {
+						if (d[i + 3] > 128) { sum += lum(d[i], d[i + 1], d[i + 2]); n++; }
+					}
+					t = n && sum / n > 150 ? 'light' : 'dark';
+				} catch (e) { t = 'dark'; }
+				tones[url] = t;
+				schedule();
+			};
+			im.onerror = function () { tones[url] = 'dark'; };
+			im.src = url;
+			return 'dark';
+		}
+		/* Returns 'light', 'dark' or null (transparent / no opinion: look further down the stack). */
+		function judge(el) {
+			var cs = getComputedStyle(el);
+			if (cs.position === 'fixed') { return null; }
+			var rgb = cs.backgroundColor.match(/[\d.]+/g);
+			if (rgb && rgb.length >= 3 && (rgb.length < 4 || +rgb[3] > 0.6)) {
+				return lum(+rgb[0], +rgb[1], +rgb[2]) > 150 ? 'light' : 'dark';
+			}
+			var bi = cs.backgroundImage;
+			if (bi && bi !== 'none') {
+				var um = bi.match(/url\(["']?([^"')]+)["']?\)/);
+				if (um) { return edgeTone(um[1]); }
+				var cols = bi.match(/rgba?\([^)]*\)/g) || [];
+				var sum = 0, n = 0;
+				cols.forEach(function (c) {
+					var v = c.match(/[\d.]+/g);
+					if (v && v.length >= 3 && (v.length < 4 || +v[3] > 0.6)) { sum += lum(+v[0], +v[1], +v[2]); n++; }
+				});
+				if (n) { return sum / n > 150 ? 'light' : 'dark'; }
+			}
+			if (el.tagName === 'IMG') { return edgeTone(el.currentSrc || el.src); }
+			if (el.tagName === 'VIDEO' || el.tagName === 'CANVAS') { return 'dark'; }
+			return null;
+		}
+		function sample(x, y) {
+			var stack = document.elementsFromPoint(x, y);
+			for (var i = 0; i < stack.length; i++) {
+				if (header.contains(stack[i])) { continue; }
+				var j = judge(stack[i]);
+				if (j) { return j; }
+			}
+			return 'dark';
+		}
 		function update() {
 			pending = false;
-			var target = null;
-			sections.forEach(function (el) {
-				var b = el.getBoundingClientRect();
-				if (!target && b.top <= 45 && b.bottom > 45) { target = el; }
-			});
-			/* Outside <main> (contact band, footer: both dark) there is no section: back to the dark bar. */
-			if (!target) { header.classList.remove('is-over-light'); return; }
-			var rgb = getComputedStyle(target).backgroundColor.match(/[\d.]+/g);
-			var light = false;
-			if (rgb && rgb.length >= 3 && (rgb.length < 4 || +rgb[3] > 0.2)) {
-				light = (+rgb[0] * 0.2126 + +rgb[1] * 0.7152 + +rgb[2] * 0.0722) > 150;
-			}
-			header.classList.toggle('is-over-light', light);
+			var y = Math.max(6, Math.round(header.getBoundingClientRect().height / 2));
+			var w = window.innerWidth;
+			var votes = 0;
+			[0.2, 0.5, 0.8].forEach(function (k) { if (sample(Math.round(w * k), y) === 'light') { votes++; } });
+			header.classList.toggle('is-over-light', votes >= 2);
 		}
 		function schedule() {
 			if (!pending) { pending = true; requestAnimationFrame(update); }
 		}
 		window.addEventListener('scroll', schedule, { passive: true });
 		window.addEventListener('resize', schedule);
+		window.addEventListener('load', schedule);
 		update();
 	})();
 })();

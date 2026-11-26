@@ -111,6 +111,7 @@ get_header();
 					<span class="ih-pfunziona__play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6v12l9-6z" fill="currentColor"/></svg></span>
 				</button>
 			</div>
+			<?php get_template_part( 'template-parts/product-brochure', null, array( 'download' => '', 'browse' => '' ) ); ?>
 		</div>
 	</section>
 

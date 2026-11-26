@@ -1405,3 +1405,58 @@
 .svz .ih-testi__name{font-size:inherit;font-weight:inherit;line-height:inherit}
 /* theme testimonial card is a flex column with a gap; the concept card is a plain list item */
 .svz .named-testimonials .ih-testi__card{display:list-item;gap:normal}
+
+/* ── Mission: suspended glass world (ported from prototype) ── */
+/* A suspended glass world shares the mission's existing editorial frame. */
+.svz .mission-stage:has(.metaverse-scene){background:#090b08}
+.svz .mission-stage .metaverse-scene{position:relative;isolation:isolate;display:grid;place-items:center;min-height:590px;margin:0;overflow:hidden;background:transparent;perspective:1000px;--world-x:50%;--world-y:45%;--world-light:0}
+.svz .metaverse-scene:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 52%,#8eb82612,transparent 62%),radial-gradient(ellipse at var(--world-x) var(--world-y),#ffffff0c,transparent 55%);pointer-events:none}
+.svz .metaverse-parallax{width:100%;height:100%;position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.svz .metaverse-float{position:absolute;inset:5% 2% 9%;display:grid;place-items:center;animation:metaverse-float 9s ease-in-out infinite;transform-style:preserve-3d}
+.svz .mission-stage .metaverse-scene .metaverse-image{display:block;width:100%;max-width:none;height:100%;max-height:100%;object-fit:contain;object-position:center;aspect-ratio:auto;transform:none;transition:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 12px 24px #0006)}
+.svz .mission-stage:hover .metaverse-scene .metaverse-image{transform:none}
+.svz .metaverse-shadow{position:absolute;left:24%;right:24%;bottom:15%;height:3%;background:#000;filter:blur(16px);border-radius:50%;opacity:.65;animation:metaverse-shadow 9s ease-in-out infinite;pointer-events:none}
+.svz .metaverse-horizon{position:absolute;left:8%;right:8%;bottom:14%;height:1px;background:linear-gradient(90deg,transparent,#ffffff12,transparent);pointer-events:none}
+.svz .metaverse-glass{position:absolute;inset:0;background:linear-gradient(125deg,transparent 30%,#ffffff03 48%,transparent 65%);opacity:calc(.3 + var(--world-light)*.7);pointer-events:none}
+.svz .metaverse-dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.svz .metaverse-dust i{position:absolute;left:var(--x);top:var(--y);height:2px;width:2px;border-radius:50%;background:#c2c8b8;opacity:.15;animation:metaverse-dust var(--duration) ease-in-out var(--delay) infinite}
+.svz .metaverse-dust i:nth-child(3n){background:#8EB826;width:1px;height:1px}
+@keyframes metaverse-float{0%,100%{transform:translate3d(0,8px,0) rotateZ(-.4deg)}50%{transform:translate3d(0,-9px,0) rotateZ(.4deg)}}
+@keyframes metaverse-shadow{0%,100%{transform:scaleX(1.06);opacity:.7}50%{transform:scaleX(.9);opacity:.45}}
+@keyframes metaverse-dust{0%,100%{translate:0 6px;opacity:.08}50%{translate:6px -15px;opacity:.4}}
+@media(max-width:950px){.svz .mission-stage .metaverse-scene{min-height:540px}}
+@media(max-width:760px){.svz .mission-stage .metaverse-scene{min-height:0;height:390px}.svz .metaverse-float{inset:3% 0 7%}.svz .metaverse-shadow{bottom:13%}}
+@media(prefers-reduced-motion:reduce){.svz .metaverse-float,.svz .metaverse-shadow,.svz .metaverse-dust i{animation:none}.svz .metaverse-parallax{will-change:auto;transform:none!important}}
+/* Large centered composition; the transparent world passes in front of the title. */
+.svz .metaverse-mission{padding:95px 0 100px;background:#080a07;color:#fffefe;overflow:hidden}
+.svz .metaverse-composition{position:relative;isolation:isolate;height:clamp(660px,62vw,920px);text-align:center}
+.svz .metaverse-composition>.eyebrow{position:relative;z-index:4}
+.svz .metaverse-mission h2{position:absolute;z-index:0;top:70px;left:0;right:0;margin:0;max-width:none;color:#dfdfdb;font:400 clamp(90px,12vw,190px)/.9 'Bebas Neue',sans-serif;letter-spacing:-.01em;pointer-events:none}
+.svz .metaverse-composition .metaverse-scene{position:absolute;inset:190px 0 0;z-index:1;height:auto;min-height:0;margin:0;background:transparent;border-radius:0;overflow:visible;perspective:1400px}
+.svz .metaverse-composition .metaverse-float{inset:0 1% 0}
+.svz .metaverse-composition .metaverse-image{width:100%;height:100%;max-width:none;object-fit:contain;aspect-ratio:auto;transform:none;filter:drop-shadow(0 18px 32px #0006)}
+.svz .metaverse-composition .metaverse-scene:before{background:radial-gradient(ellipse at 50% 56%,#8eb8260a,transparent 66%),radial-gradient(ellipse at var(--world-x) var(--world-y),#ffffff0c,transparent 48%)}
+.svz .metaverse-composition .metaverse-shadow{bottom:10%;left:29%;right:29%;filter:blur(24px)}
+.svz .metaverse-composition .metaverse-horizon{display:none}
+.svz .metaverse-composition .metaverse-glass{background:radial-gradient(ellipse at var(--world-x) var(--world-y),#ffffff08,transparent 55%)}
+.svz .metaverse-mission-copy{position:relative;z-index:3;text-align:center;max-width:76ch;margin:12px auto 0}
+.svz .metaverse-mission-copy .mission-kicker{color:#8EB826;margin-bottom:20px}
+.svz .metaverse-mission-copy h3{font:400 clamp(34px,3.5vw,52px)/1.05 'Bebas Neue',sans-serif;text-transform:uppercase;color:#fffefe;margin:0 auto 26px}
+.svz .metaverse-mission-copy h3 br{display:none}
+.svz .metaverse-mission-copy p{font:300 15px/1.9 Inter,sans-serif;color:#b7bdb0;margin:0 auto 18px;max-width:68ch}
+.svz .metaverse-mission-copy .rounded-link{display:inline-flex;align-items:center;gap:20px;padding:14px 15px 14px 23px;font:400 11px/1.5 Montserrat,sans-serif;margin-top:15px;text-decoration:none}
+.svz .metaverse-mission-copy .circle{width:32px;height:32px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center}
+@media(max-width:760px){.svz .metaverse-mission{padding:65px 0 70px}.svz .metaverse-composition{height:400px}.svz .metaverse-mission h2{top:70px;font-size:clamp(56px,15vw,90px);line-height:.94}.svz .metaverse-composition .metaverse-scene{inset:120px 0 0;min-height:0;height:auto}.svz .metaverse-composition .metaverse-float{inset:0}.svz .metaverse-mission-copy{margin-top:10px}.svz .metaverse-mission-copy h3{font-size:34px}.svz .metaverse-mission-copy p{font-size:13px}.svz .metaverse-mission-copy .mission-kicker{font-size:9px}}
+
+/* Metaverse mission: section chrome inside the theme */
+.svz .metaverse-mission{padding:95px 0 100px;background:#080a07;color:#fffefe}
+.svz .metaverse-mission>.shell{max-width:1560px;padding-inline:clamp(22px,4vw,64px)}
+.svz .metaverse-mission .eyebrow{color:#8EB826;justify-content:center}
+.svz .metaverse-mission h2{color:#dfdfdb}
+.svz .metaverse-scene{border-radius:0}
+.svz .metaverse-mission-copy .rounded-link{border:1px solid #8EB826;background:#8EB826;color:#101010;border-radius:999px;font-weight:500}
+.svz .metaverse-mission-copy .rounded-link .circle{width:32px;height:32px;border:1px solid #10101035}
+.svz .metaverse-mission-copy .ih-btn{margin-top:15px}
+/* Mission h2: same size/tracking as the prototype (beats the generic about-mission h2 rules) */
+.svz #missione.metaverse-mission .metaverse-composition>h2{font:400 clamp(90px,12vw,190px)/.9 'Bebas Neue',sans-serif;letter-spacing:-.01em;color:#dfdfdb;top:70px;margin:0}
+@media(max-width:760px){.svz #missione.metaverse-mission .metaverse-composition>h2{font-size:clamp(56px,15vw,90px);line-height:.94}}

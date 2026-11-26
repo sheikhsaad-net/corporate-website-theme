@@ -100,9 +100,10 @@ get_header();
 
 		<div class="ih-container ih-pfunziona__media-wrap">
 			<div class="ih-pfunziona__media ih-reveal">
-				<img src="<?php echo esc_url( $immensive_img . 'forklift-vr-video-cover.jpg' ); ?>" alt="Forklift VR Simulator — guarda il video dimostrativo" loading="lazy" width="1912" height="1076">
+				<img src="<?php echo esc_url( $immensive_img . 'forklift-vr-video-thumbnail.webp' ); ?>" alt="Forklift VR Simulator — guarda il video dimostrativo" loading="lazy" width="1672" height="941">
 				<button type="button" class="ih-pfunziona__video" data-video-src="https://youtu.be/FMmfW44ZEL8" aria-label="<?php esc_attr_e( 'Riproduci il video Forklift VR', 'immensive' ); ?>"><span class="ih-pfunziona__play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6v12l9-6z" fill="currentColor"/></svg></span></button>
 			</div>
+			<?php get_template_part( 'template-parts/product-brochure', null, array( 'download' => '', 'browse' => '' ) ); ?>
 		</div>
 	</section>
 
@@ -170,9 +171,9 @@ get_header();
 			// Order matches the switch above: Pro VR, Pro, Lite.
 			$immensive_kit_versions = array(
 				'provr' => array(
-					'image' => 'forklift-vr-kit-provr.webp',
-					'width' => 842,
-					'height' => 631,
+					'image' => 'forklift-vr-pro-plus-kit.webp',
+					'width' => 1449,
+					'height' => 1086,
 					'alt'   => 'Kit Forklift VR Simulator versione Pro Plus',
 					'title' => 'Dotazione Kit Pro Plus',
 					'desc'  => 'La versione Forklift Pro Plus è caratterizzata da un kart che, oltre a riprodurre la plancia comandi di un carrello elevatore in scala 1:1, viene fornito di serie con 3 monitor frontali, per garantire un\'esperienza di guida ancora più immersiva e un campo visivo ampliato, fedele a quello reale di un carrello elevatore. Il sistema è dotato di ruote che, unitamente alle dimensioni ridotte dell\'ingombro (125×75 cm), lo rendono un prodotto facilmente trasportabile: può infatti essere caricato in ascensori e facilmente introdotto all\'interno dei propri uffici.',
@@ -571,50 +572,6 @@ Leva stringimento forche",
 					</article>
 				<?php endforeach; ?>
 			</div>
-		</div>
-	</section>
-
-	<section class="ih-casi" id="ih-casi">
-		<div class="ih-container">
-			<h2 class="ih-casi__heading"><?php esc_html_e( 'Casi', 'immensive' ); ?><br><?php esc_html_e( 'Reali', 'immensive' ); ?></h2>
-		</div>
-
-		<?php
-		$immensive_casi = array(
-			array( 'file' => 'casi-reali/forklift-vr/forklift-vr-caso-safety-day-frascarelli-01.webp', 'alt' => 'Partecipante al Safety Day Frascarelli con Forklift VR Simulator' ),
-			array( 'file' => 'casi-reali/forklift-vr/forklift-vr-caso-safety-day-frascarelli-02.webp', 'alt' => 'Gruppo di partecipanti al Safety Day Frascarelli con Forklift VR Simulator' ),
-			array( 'file' => 'casi-reali/forklift-vr/forklift-vr-caso-safety-day-frascarelli-03.webp', 'alt' => 'Prova alla guida del Forklift VR Simulator al Safety Day Frascarelli' ),
-			array( 'file' => 'casi-reali/forklift-vr/forklift-vr-caso-safety-day-frascarelli-04.webp', 'alt' => 'Postazione Forklift VR Simulator allestita al Safety Day Frascarelli' ),
-			array( 'file' => 'casi-reali/forklift-vr/forklift-vr-caso-safety-day-frascarelli-05.webp', 'alt' => 'Allievo con visore HTC Vive durante il Safety Day Frascarelli' ),
-			array( 'file' => 'casi-reali/forklift-vr/forklift-vr-caso-safety-day-frascarelli-06.webp', 'alt' => 'Dimostrazione del Forklift VR Simulator al Safety Day Frascarelli' ),
-			array( 'file' => 'casi-reali/forklift-vr/forklift-vr-caso-safety-day-frascarelli-07.webp', 'alt' => 'Partecipanti in coda per provare il Forklift VR Simulator al Safety Day Frascarelli' ),
-			array( 'file' => 'casi-reali/forklift-vr/forklift-vr-caso-safety-day-frascarelli-08.webp', 'alt' => 'Formatore assiste un allievo sul Forklift VR Simulator al Safety Day Frascarelli' ),
-			array( 'file' => 'casi-reali/forklift-vr/forklift-vr-caso-installazioni-01.webp', 'alt' => 'Installazione del Forklift VR Simulator presso il cliente' ),
-			array( 'file' => 'casi-reali/forklift-vr/forklift-vr-caso-installazioni-02.webp', 'alt' => 'Postazione Forklift VR Simulator installata e pronta all\'uso' ),
-			array( 'file' => 'casi-reali/forklift-vr/forklift-vr-caso-installazioni-03.webp', 'alt' => 'Dettaglio dell\'installazione del Forklift VR Simulator' ),
-			array( 'file' => 'casi-reali/forklift-vr/forklift-vr-caso-caaem-01.webp', 'alt' => 'Sessione di formazione con Forklift VR Simulator presso Caaem' ),
-			array( 'file' => 'casi-reali/forklift-vr/forklift-vr-caso-caaem-02.webp', 'alt' => 'Allievo alla guida del Forklift VR Simulator durante la lezione Caaem' ),
-			array( 'file' => 'casi-reali/forklift-vr/forklift-vr-caso-caaem-03.webp', 'alt' => 'Postazione Forklift VR Simulator allestita per la lezione Caaem' ),
-		);
-		?>
-		<div class="ih-casi__viewport" id="ih-casi-viewport">
-			<ul class="ih-casi__track">
-				<?php foreach ( $immensive_casi as $immensive_caso ) : ?>
-					<li class="ih-casi__card">
-						<img src="<?php echo esc_url( $immensive_img . $immensive_caso['file'] ); ?>" alt="<?php echo esc_attr( $immensive_caso['alt'] ); ?>" loading="lazy">
-					</li>
-				<?php endforeach; ?>
-			</ul>
-		</div>
-
-		<div class="ih-casi__controls">
-			<button type="button" class="ih-casi__nav" data-dir="-1" aria-label="<?php esc_attr_e( 'Caso precedente', 'immensive' ); ?>">
-				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-			</button>
-			<div class="ih-casi__progress"><span class="ih-casi__progress-bar" id="ih-casi-bar"></span></div>
-			<button type="button" class="ih-casi__nav" data-dir="1" aria-label="<?php esc_attr_e( 'Caso successivo', 'immensive' ); ?>">
-				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-			</button>
 		</div>
 	</section>
 

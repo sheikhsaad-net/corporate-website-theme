@@ -31,6 +31,7 @@
 	var emptyEl = root.querySelector('[data-bk-empty]');
 	var form = root.querySelector('[data-bk-form]');
 	var errorEl = root.querySelector('[data-bk-error]');
+	var defaultError = errorEl.textContent;
 
 	var metaTz = root.querySelector('.ih-bk__meta-tz');
 	var tzOpenBtn = root.querySelector('[data-bk-tz-open]');
@@ -94,37 +95,61 @@
 	function dateIn(ms, zone) { var p = partsOf(ms, zone); return new Date(p.y, p.m, p.d); }
 	function nowDateIn(zone) { return dateIn(Date.now(), zone); }
 
-	/* ---------- Availability (demo data, stable per moment) ----------
-	   Team hours in Rome: 09:00-13:00 and 14:00-18:00, a slot every 30 minutes. Some slots are
-	   "taken" so the list looks real; slots that are already past / within 30 minutes are dropped. */
-	function hash(str) {
-		var h = 2166136261;
-		for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-		return h >>> 0;
-	}
+	/* ---------- Availability (real slots from the Immensive platform) ----------
+	   The administrator defines the weekly hours; the website asks for the free slots (UTC milliseconds)
+	   when the popup opens. A slot disappears once a booking for it is approved. */
+	var available = [];
+	var slotMinutes = 30;
+	var slotsState = 'idle'; // idle | loading | ready | error
+	var slotsMessage = '';
+
 	function slotsFor(date) {
-		var out = [];
-		var limit = Date.now() + 30 * 60000;
-		for (var off = -1; off <= 1; off++) {
-			var rome = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate() + off));
-			var ry = rome.getUTCFullYear(), rm = rome.getUTCMonth(), rd = rome.getUTCDate();
-			[[540, 780], [840, 1080]].forEach(function (range) {
-				for (var m = range[0]; m < range[1]; m += 30) {
-					if (hash(ry + '-' + rm + '-' + rd + ':' + m) % 100 < 26) { continue; } // taken
-					var ms = zonedToMs(ry, rm, rd, Math.floor(m / 60), m % 60, HOME_TZ);
-					if (ms <= limit) { continue; }
-					if (!sameDay(dateIn(ms, tz), date)) { continue; }
-					out.push(ms);
-				}
-			});
+		var limit = Date.now();
+		return available.filter(function (ms) { return ms > limit && sameDay(dateIn(ms, tz), date); });
+	}
+	function hasSlotsOn(date) {
+		for (var i = 0; i < available.length; i++) {
+			if (available[i] > Date.now() && sameDay(dateIn(available[i], tz), date)) { return true; }
 		}
-		return out.sort(function (a, b) { return a - b; });
+		return false;
+	}
+	function loadSlots() {
+		var cfg = window.immensiveContact;
+		slotsState = 'loading';
+		if (!cfg) { slotsState = 'error'; slotsMessage = 'Impossibile caricare gli orari disponibili.'; renderCalendar(); return; }
+		var body = new FormData();
+		body.append('action', 'immensive_booking_slots');
+		body.append('nonce', cfg.bookingNonce);
+		fetch(cfg.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body })
+			.then(function (res) { return res.json(); })
+			.then(function (json) {
+				if (json && json.success && json.data && json.data.slots) {
+					available = json.data.slots.map(Number);
+					slotMinutes = json.data.minutes || 30;
+					slotsState = 'ready';
+				} else {
+					slotsState = 'error';
+					slotsMessage = (json && json.data && json.data.message) || 'Impossibile caricare gli orari disponibili.';
+				}
+			})
+			.catch(function () { slotsState = 'error'; slotsMessage = 'Impossibile caricare gli orari disponibili. Controlla la connessione.'; })
+			.then(function () { paintMinutes(); renderCalendar(); if (state.view === 'time' && state.date) { renderSlots(); } });
+	}
+	function paintMinutes() {
+		root.querySelectorAll('[data-bk-minutes]').forEach(function (n) { n.textContent = slotMinutes + ' minuti'; });
+		var note = root.querySelector('[data-bk-loadnote]');
+		if (note) {
+			note.hidden = slotsState === 'ready' && available.length > 0;
+			note.textContent = slotsState === 'loading' ? 'Caricamento degli orari disponibili…'
+				: slotsState === 'error' ? slotsMessage
+				: (available.length ? '' : 'Al momento non ci sono orari disponibili. Riprova più tardi.');
+		}
 	}
 	function groupOf(ms) {
 		var h = partsOf(ms, tz).h;
 		return h < 6 ? 'Notte' : h < 12 ? 'Mattina' : h < 18 ? 'Pomeriggio' : 'Sera';
 	}
-	function rangeLabel(ms) { return timeOf(ms, tz) + ' – ' + timeOf(ms + 30 * 60000, tz); }
+	function rangeLabel(ms) { return timeOf(ms, tz) + ' – ' + timeOf(ms + slotMinutes * 60000, tz); }
 	function romeNote(ms) { return tz === HOME_TZ ? '' : timeOf(ms, HOME_TZ) + ' a Roma'; }
 
 	/* ---------- Calendar ---------- */
@@ -140,7 +165,7 @@
 		for (i = 0; i < lead; i++) { html += '<span class="ih-bk__day ih-bk__day--blank" aria-hidden="true"></span>'; }
 		for (i = 1; i <= total; i++) {
 			var d = new Date(y, mo, i);
-			var past = d < today;
+			var past = d < today || (slotsState === 'ready' && !hasSlotsOn(d)) || slotsState === 'loading' || slotsState === 'error';
 			var cls = 'ih-bk__day';
 			if (sameDay(d, today)) { cls += ' is-today'; }
 			if (sameDay(d, state.date)) { cls += ' is-selected'; }
@@ -182,7 +207,7 @@
 		var list = slotsFor(d);
 		var count = list.length;
 		root.querySelector('[data-bk-count]').textContent = count
-			? count + (count === 1 ? ' orario disponibile' : ' orari disponibili') + ' · 30 minuti · ' + zoneTitle(tz)
+			? count + (count === 1 ? ' orario disponibile' : ' orari disponibili') + ' · ' + slotMinutes + ' minuti · ' + zoneTitle(tz)
 			: '';
 		var groups = {};
 		var order = ['Notte', 'Mattina', 'Pomeriggio', 'Sera'];
@@ -206,7 +231,7 @@
 		root.querySelector('[data-bk-sum-date]').textContent = longDate(state.date);
 		var line = root.querySelector('[data-bk-sum-time]');
 		var note = romeNote(state.ms);
-		line.innerHTML = rangeLabel(state.ms) + ' · ' + zoneTitle(tz) + ' · 30 min' + (note ? '<span class="ih-bk__rome">' + note + '</span>' : '');
+		line.innerHTML = rangeLabel(state.ms) + ' · ' + zoneTitle(tz) + ' · ' + slotMinutes + ' min' + (note ? '<span class="ih-bk__rome">' + note + '</span>' : '');
 	}
 
 	slotsEl.addEventListener('click', function (e) {
@@ -413,6 +438,7 @@
 	});
 	form.addEventListener('submit', function (e) {
 		e.preventDefault();
+		errorEl.textContent = defaultError;
 		var ok = true;
 		var firstBad = null;
 		form.querySelectorAll('[required]').forEach(function (el) {
@@ -428,9 +454,45 @@
 		if (!ok) { if (firstBad) { firstBad.focus({ preventScroll: false }); } return; }
 
 		var submit = form.querySelector('.ih-bk__submit');
+		var cfg = window.immensiveContact;
+		if (!cfg || !state.ms) {
+			errorEl.textContent = 'Invio non riuscito. Ricarica la pagina e riprova.';
+			errorEl.hidden = false;
+			return;
+		}
 		submit.classList.add('is-sending');
-		setTimeout(function () {
-			submit.classList.remove('is-sending');
+		submit.disabled = true;
+
+		var payload = new FormData(form);
+		payload.append('action', 'immensive_booking_form');
+		payload.append('nonce', cfg.bookingNonce);
+		payload.append('slot_ms', String(state.ms));
+		payload.append('timezone', tz);
+		payload.append('topic', root.getAttribute('data-topic') || '');
+
+		fetch(cfg.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: payload })
+			.then(function (res) { return res.json(); })
+			.then(function (json) {
+				submit.classList.remove('is-sending');
+				submit.disabled = false;
+				if (!json || !json.success) {
+					errorEl.textContent = (json && json.data && json.data.message) || 'Invio non riuscito. Riprova più tardi.';
+					errorEl.hidden = false;
+					if (json && json.data && json.data.slot) { state.ms = null; loadSlots(); }
+					return;
+				}
+				showDone();
+			})
+			.catch(function () {
+				submit.classList.remove('is-sending');
+				submit.disabled = false;
+				errorEl.textContent = 'Invio non riuscito. Controlla la connessione e riprova.';
+				errorEl.hidden = false;
+			});
+	});
+
+	function showDone() {
+		(function () {
 			var name = form.elements.nome.value.trim();
 			var note = romeNote(state.ms);
 			root.querySelector('[data-bk-done-topic]').textContent = root.getAttribute('data-topic');
@@ -439,8 +501,8 @@
 			root.querySelector('[data-bk-done-who]').textContent = name + ' · ' + form.elements.email.value.trim();
 			go('done');
 			confetti();
-		}, reduced ? 0 : 900);
-	});
+		})();
+	}
 
 	function confetti() {
 		if (reduced) { return; }
@@ -478,7 +540,10 @@
 		if (stepBar) { stepBar.style.transform = 'scaleX(0.12)'; }
 		paintZone();
 		markCurrentZone();
+		available = [];
+		paintMinutes();
 		renderCalendar();
+		loadSlots();
 	}
 
 	function open() {

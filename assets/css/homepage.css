@@ -13823,7 +13823,7 @@ body .ih-nav .ih-mega--cols-4 .ih-mega__card:focus-visible .ih-mega__title {
 @media (min-width: 721px) {
 	body .ih-nav .ih-nav__link,
 	body .ih-nav ul:has(> li:nth-child(5)) .ih-nav__link {
-		font-size: 10px;
+		font-size: 13px;
 		font-weight: 400;
 		letter-spacing: 0.02em;
 	}
@@ -14007,3 +14007,100 @@ body .ih--legal .ih-header {
 		object-position: calc(var(--fx) * 100%) 40%;
 	}
 }
+
+/* Electro VR slide: rust accent needs light text on the filled button */
+.ih-slide[data-color="#CC5221"] .ih-slide__cta:hover{color:#fff}
+
+/* Crane VR slide: whole picture visible, letterboxed on its own dark navy */
+.ih .ih-slide--full{background:#011227}
+.ih .ih-slide--full .ih-slide__bg{object-fit:contain;object-position:center}
+
+/* Brochure buttons under the video (Come Funziona, product pages) */
+.ih-pfunziona__brochure{margin-top:clamp(1.6rem,3vw,2.6rem)}
+
+/* Light hero (Rivenditori): ghost CTA keeps its dark text on hover (the generic ghost hover turns it white) */
+body[class] .ih-phero--light .ih-btn--ghost.ih-btn--ghost:hover{color:var(--ih-bg);border-color:rgba(142,184,38,.55)}
+
+/* Crane VR slide: same cover framing as the other cards. On the narrow (inactive) cards the picture is shifted left so the crane, not the empty centre, sits in view; the open card shows the full frame */
+@media (min-width: 901px) {
+	.ih .ih-slide[data-color="#F89520"]:not(.is-active) .ih-slide__bg{transform:translateX(calc(-50% - 7.3vw))}
+}
+
+/* Footer column headings that link to their section page */
+.ih-footer__title-link{color:inherit;text-decoration:none;transition:color var(--ih-hover) var(--ih-ease-hover)}
+.ih-footer__title-link:hover{color:var(--ih-green)}
+
+/* ==========================================================================
+   Responsive audit: legibility + touch targets on phones and tablets.
+   (No horizontal overflow was found at 360 / 768 / 1024 px on any page.)
+   ========================================================================== */
+@media (max-width: 900px) {
+	/* Smallest text raised to a readable 11-12px */
+	body[class] .ih-psol__price-label,
+	body[class] .ih-psol__price-unit,
+	body[class] .ih-psol__card-sub,
+	body[class] .ih-pdota__switch-opt,
+	body[class] .ih-pdual__label,
+	body[class] .ih-pfc__title,
+	body[class] .ih-pcomp__row-val,
+	body[class] .svz .orb-tag,
+	body[class] .svz .ih-new-top,
+	body[class] .svz .process-phase,
+	body[class] .svz .mission-kicker,
+	body[class] .svz .funding-kicker,
+	body[class] .svz .funding-open,
+	body[class] .svz .ih-sccp__title,
+	body[class] .svz .scroll-cue { font-size: 11px; }
+	body[class] .ih-psol__card-badge,
+	body[class] .svz .ih-sccp__pill { font-size: 10.5px; }
+
+	/* Touch targets: at least ~40px tall without changing the look */
+	body[class] .ih-footer__links a,
+	body[class] .ih-footer__title--link,
+	body[class] .ih-footer__title-link,
+	body[class] .ih-backlink,
+	body[class] .ih-popup__snooze {
+		display: inline-block;
+		padding-block: 0.55rem;
+	}
+	body[class] .ih-pf__filter { min-height: 40px; }
+	body[class] .ih-nav__link { padding-block: 0.6rem; }
+}
+
+@media (max-width: 720px) {
+	body[class] .ih-footer__links li { margin-block: 0; }
+	body[class] .ih-pf__filter { padding-inline: 1rem; }
+}
+
+/* Responsive audit, round 2: services-family pages keep 11px as the floor for micro-labels,
+   and the footer social icons / email get a comfortable touch area. */
+@media (max-width: 900px) {
+	html body[class] main.svz .orb-stage .orb-tag,
+	html body[class] main.svz .ticker span,
+	html body[class] main.svz .service-tags span,
+	html body[class] main.svz .ih-hero-base,
+	html body[class] main.svz .ih-hero-base p,
+	html body[class] main.svz .ih-hero-base .scroll-cue,
+	html body[class] main.svz .process-phase,
+	html body[class] main.svz .mission-kicker,
+	html body[class] main.svz .funding-kicker,
+	html body[class] main.svz .funding-open,
+	html body[class] main.svz .ih-sccp__pill { font-size: 11px; }
+	html body[class] .ih-footer__social { gap: 0.2rem; }
+	html body[class] .ih-footer__social a { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; }
+	html body[class] .ih-footer__email a { display: inline-block; padding-block: 0.6rem; }
+}
+
+/* Crane VR — "Moduli di addestramento" (three crane modules), from immensive-crane-vr-modulare.html. */
+.ih-crane-contexts,.ih-crane-contexts *{box-sizing:border-box}.ih-crane-contexts{--accent:#F89520;--accent-dark:#D97B12;background:#101010;color:#fffefe;padding:90px 0 80px;font:300 16px/1.65 Inter,Arial,sans-serif;overflow:hidden}.ih-crane-contexts .cx-wrap{width:min(1500px,82%);margin:auto}.cx-intro{text-align:center;max-width:940px;margin:0 auto 48px}.cx-eyebrow{display:inline-block;border:1px solid #ffffff28;border-radius:100px;background:#ffffff06;padding:7px 16px;font:500 10px/1.5 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}.cx-intro h2{font:400 clamp(44px,5.5vw,78px)/.98 'Bebas Neue',Impact,sans-serif;letter-spacing:.01em;margin:24px 0}.cx-intro h2 span{color:var(--accent)}.cx-intro p{font-size:16px;max-width:690px;color:#afafaf;margin:0 auto}.cx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.cx-card{position:relative;isolation:isolate;display:grid;grid-template-rows:auto 190px auto auto 1fr;border:1px solid #ffffff26;border-radius:24px;padding:26px 28px 30px;background:linear-gradient(135deg,#ffffff0b,#ffffff02 65%);overflow:hidden;transition:border-color .42s,transform .42s;--mx:50%;--my:50%}.cx-card:before{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 230px 180px at var(--mx) var(--my),#f8952024,transparent 80%);opacity:0;transition:opacity .42s;pointer-events:none}.cx-card:hover:before{opacity:1}.cx-card:hover{border-color:#f8952080;transform:translateY(-5px)}.cx-card:focus-within{outline:2px solid var(--accent);outline-offset:4px}.cx-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.cx-number{font:400 21px/1 'Bebas Neue',sans-serif;color:#6b6b6b}.cx-sector{font:500 10px/1.5 Montserrat,sans-serif;letter-spacing:.05em;border:1px solid #ffffff24;background:#ffffff06;border-radius:999px;padding:6px 11px}.cx-scene{width:100%;height:190px;color:var(--accent);display:block;overflow:visible;filter:drop-shadow(0 5px 13px #f8952012);transition:transform .6s}.cx-card:hover .cx-scene{transform:translateY(-4px)}.cx-card h3{font:400 37px/1.05 'Bebas Neue',Impact,sans-serif;margin:13px 0 14px;letter-spacing:.01em}.cx-audience{font:600 10px/1.6 Montserrat,sans-serif;letter-spacing:.06em;color:var(--accent);text-transform:uppercase;min-height:32px;margin:0 0 12px}.cx-copy{font-size:14px;line-height:1.75;color:#d9d9d9;margin:0;max-width:36ch}.cx-bottom{display:flex;justify-content:space-between;align-items:center;gap:35px;border-top:1px solid #ffffff20;margin-top:34px;padding-top:28px}.cx-bottom p{margin:0;color:#afafaf;font-size:13px;max-width:690px}.cx-bottom strong{display:block;color:#fffefe;font:500 14px/1.6 Montserrat,sans-serif;margin-bottom:4px}.cx-cta{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:50px;padding:14px 25px;border:1px solid #ffffffb0;border-radius:999px;white-space:nowrap;text-decoration:none;font:500 11px/1.6 Montserrat,sans-serif;letter-spacing:.07em;text-transform:uppercase;transition:background .42s,color .42s,transform .42s}.cx-cta:hover{background:#fffefe;color:#101010;transform:translateY(-2px)}.cx-cta:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.cx-cta span{font-size:19px;line-height:1}@media(min-width:1800px){.cx-card{padding:32px 36px}.cx-scene{height:220px}.cx-card{grid-template-rows:auto 220px auto auto 1fr}.cx-copy{font-size:16px}}@media(max-width:1050px){.ih-crane-contexts .cx-wrap{width:90%}.cx-card{padding:22px 20px}.cx-grid{gap:16px}.cx-card h3{font-size:32px}.cx-sector{font-size:9px}.cx-copy{font-size:13px}.cx-scene{height:165px}.cx-card{grid-template-rows:auto 165px auto auto 1fr}}@media(max-width:720px){.ih-crane-contexts{padding:62px 0}.ih-crane-contexts .cx-wrap{width:calc(100% - 40px)}.cx-intro{margin-bottom:32px}.cx-intro p{font-size:14px}.cx-grid{grid-template-columns:1fr}.cx-card{padding:24px 26px;grid-template-rows:auto 170px auto auto 1fr}.cx-card h3{font-size:37px}.cx-copy{font-size:14px;max-width:none}.cx-audience{min-height:0}.cx-scene{height:170px}.cx-bottom{flex-direction:column;align-items:flex-start;gap:22px}.cx-cta{width:100%}}@media(prefers-reduced-motion:reduce){.cx-card,.cx-card:before,.cx-scene,.cx-cta{transition:none}.cx-card:hover,.cx-card:hover .cx-scene,.cx-cta:hover{transform:none}}
+
+.cx-module-label{display:inline-flex;align-items:center;gap:7px;font:500 10px/1.5 Montserrat,sans-serif;color:#afafaf;border-top:1px solid #ffffff18;margin:24px 0 0;padding-top:15px}.cx-module-label:before{content:'+';color:var(--accent);font-size:16px}.cx-card{grid-template-rows:auto 190px auto auto 1fr auto}.cx-intro p{max-width:760px}.cx-bottom p{max-width:760px}@media(min-width:1800px){.cx-card{grid-template-rows:auto 220px auto auto 1fr auto}}@media(max-width:1050px){.cx-card{grid-template-rows:auto 165px auto auto 1fr auto}}@media(max-width:720px){.cx-card{grid-template-rows:auto 170px auto auto 1fr auto}}
+
+.ih-crane-contexts a.cx-cta,.ih-crane-contexts a.cx-cta:visited{color:#fffefe}.ih-crane-contexts a.cx-cta:hover{background:#fffefe;color:#101010}
+@media (max-width: 1050px){.ih-crane-contexts .cx-sector{font-size:10.5px}}
+
+/* Crane modules: theme button + theme check icon instead of the concept's own CTA / "+" marker. */
+.ih-crane-contexts .cx-module-label:before{content:none}
+.ih-crane-contexts .cx-module-label .ih-pdota__card-check{margin-top:0;color:var(--accent)}
+.ih-crane-contexts .cx-bottom .ih-btn{flex-shrink:0;white-space:nowrap}
+@media (max-width:720px){.ih-crane-contexts .cx-bottom .ih-btn{width:100%;justify-content:center}}

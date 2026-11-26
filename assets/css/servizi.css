@@ -65,12 +65,13 @@
 .svz .industries{position:relative;background:#0e131a;color:#f4f6f7;padding-top:135px;padding-bottom:135px;overflow:hidden}
 .svz .industries:before{content:'';position:absolute;right:-200px;top:-300px;width:750px;height:750px;background:radial-gradient(circle,rgba(142,184,38,.14),transparent 63%);pointer-events:none}
 .svz .industries .section-head p{color:#afafaf}
-.svz .sector-row{display:grid;grid-template-columns:60px 1fr 1.1fr 40px;align-items:center;border-bottom:1px solid #303740;padding:29px 6px;gap:24px;transition:background .25s,padding .25s}
+.svz .sector-row{display:grid;grid-template-columns:60px 1fr 1.1fr;align-items:center;border-bottom:1px solid #303740;padding:29px 6px;gap:24px;transition:background .25s,padding .25s}
 .svz .sector-row:first-child{border-top:1px solid #303740}
 .svz .sector-row:hover{background:rgba(255,255,255,.035);padding-left:19px}
 .svz .sector-row .number{color:#afafaf;font-size:12px}
 .svz .sector-row h3{font-size:clamp(23px,2.45vw,36px);font-family:Manrope,sans-serif;font-weight:500;letter-spacing:-.04em;margin:0}
 .svz .sector-row p{font-size:13px;color:#afafaf;line-height:1.65;margin:0}
+@media(min-width:761px){.svz .sector-row p{text-align:right;justify-self:end}}
 .svz .sector-row .up{font-size:27px;color:#d9d9d9;text-align:right}
 .svz .method{padding-top:140px;padding-bottom:140px;background:#edf0ed;color:#171a1e}
 .svz .method .section-head p{color:#687178}
@@ -136,7 +137,7 @@
 .svz .service-card{min-height:310px}
 .svz .service-card h3{margin-top:24px}
 .svz .industries{padding-top:95px;padding-bottom:95px}
-.svz .sector-row{grid-template-columns:26px 1fr 32px;gap:10px;padding:20px 0}
+.svz .sector-row{grid-template-columns:26px 1fr;gap:10px;padding:20px 0}
 .svz .sector-row p{grid-column:2/-1;grid-row:2}
 .svz .sector-row .up{grid-column:3;grid-row:1}
 .svz .method{padding-top:100px;padding-bottom:100px}
@@ -1406,3 +1407,38 @@
 /* Approach intro: "tecnologia." in brand green; right-hand copy starts level with the heading (eyebrow height + gap), not with the eyebrow */
 .svz .intro h2 em{color:#8EB826}
 @media(min-width:761px){.svz .intro .intro-copy{padding-top:58px}}
+
+/* Servizi hero globe — V8 prototype (orb-collapse): draggable point sphere, rings and glass tags. */
+.svz .immersive-hero[data-page=servizi] .orb-stage{pointer-events:auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+@media(min-width:761px){.svz .immersive-hero[data-page=servizi] .orb-stage{inset:60px 0 20px 45%;width:auto}}
+@media(max-width:760px){.svz .immersive-hero[data-page=servizi] .orb-stage{left:0;right:0;width:auto;top:var(--hero-visual-top,680px);bottom:auto;height:555px}}
+.svz .immersive-hero[data-page=servizi] .orb-stage.is-dragging{cursor:grabbing}
+.svz .orb-stage:focus,.svz .orb-stage:focus-visible{outline:none}
+.svz .orb-stage .orb-tag,.svz .orb-noise{pointer-events:none}
+.svz .immersive-hero[data-page=servizi] .orb-tag{font:400 11px/1.4 Montserrat,sans-serif;letter-spacing:0;padding:12px 16px;border:1px solid #ffffff29;background:#171b12b5;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 24px #0002;color:#e1e7d8;white-space:nowrap}
+@media(min-width:761px) and (max-width:1050px){.svz .immersive-hero[data-page=servizi] .orb-stage{left:44%;right:0}.svz .immersive-hero[data-page=servizi] .orb-tag{font-size:10px;padding:11px 13px}}
+@media(max-width:760px){.svz .immersive-hero[data-page=servizi] .orb-tag{font-size:10px;padding:10px 13px}}
+
+/* Servizi hero — V8 scroll collapse: the hero is taller than the viewport and its scene stays pinned
+   while scrolling; servizi.js turns the scroll progress into --orb-scroll / data-scroll. */
+.svz .immersive-hero[data-page=servizi]{height:calc(max(900px,100svh) + 320px);min-height:0;overflow:visible;padding:0}
+.svz .immersive-hero[data-page=servizi]:before{display:none}
+.svz .immersive-hero[data-page=servizi] .orb-scroll-scene{position:sticky;top:0;height:max(900px,100svh);overflow:hidden;isolation:isolate}
+.svz .immersive-hero[data-page=servizi] .orb-scroll-scene:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 78% 48%,#8EB82627,transparent 60%);z-index:-1}
+.svz .immersive-hero[data-page=servizi] .orb-scroll-scene>.shell{min-height:max(900px,100svh);transform:translateY(calc(var(--orb-scroll,0)*-30px))}
+@media(max-width:760px){
+ .svz .immersive-hero[data-page=servizi]{height:auto;min-height:1240px}
+ .svz .immersive-hero[data-page=servizi] .orb-scroll-scene{position:relative;height:auto;min-height:1240px}
+ .svz .immersive-hero[data-page=servizi] .orb-scroll-scene>.shell{min-height:1240px;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .svz .immersive-hero[data-page=servizi]{height:auto;min-height:max(900px,100svh)}
+ .svz .immersive-hero[data-page=servizi] .orb-scroll-scene{position:relative}
+ .svz .immersive-hero[data-page=servizi] .orb-scroll-scene>.shell{transform:none}
+}
+/* Project tiles: 3 per row on desktop (overrides the 2-col rule above) */
+@media(min-width:951px){.svz .project-gallery .project-tiles,.svz .project-gallery.home-selection .project-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svz .project-gallery .ih-sccp,.svz .project-gallery.home-selection .ih-sccp{aspect-ratio:4/3;border-radius:18px}
+.svz .project-gallery .ih-sccp__bar,.svz .home-selection .ih-sccp__bar{padding:18px 20px;gap:12px;min-height:80px}
+.svz .project-gallery .ih-sccp__title,.svz .home-selection .ih-sccp__title{font-size:14px}
+.svz .project-gallery .ih-sccp__pill,.svz .home-selection .ih-sccp__pill{font-size:11px;padding:7px 11px}}

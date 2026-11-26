@@ -1319,6 +1319,66 @@
 		});
 	}
 
+	// TCO calculator ("Genera il mio Report", template-piani.php) - AJAX submit
+	// to immensive_handle_tco_form() in functions.php, which emails
+	// info@immensive.it and stores the request in the Immensive platform.
+	var tcoForm = document.getElementById('ih-tco-form');
+	if (tcoForm && window.immensiveContact) {
+		var tcoStatus = document.getElementById('ih-tco-status');
+		var tcoSubmit = tcoForm.querySelector('.ih-tco__submit');
+
+		var tcoSetStatus = function (message, isError) {
+			if (!tcoStatus) {
+				return;
+			}
+			tcoStatus.textContent = message;
+			tcoStatus.hidden = !message;
+			tcoStatus.style.color = isError ? '#c0392b' : '#2e7d32';
+		};
+
+		tcoForm.addEventListener('submit', function (e) {
+			e.preventDefault();
+
+			if (!tcoForm.checkValidity()) {
+				tcoForm.reportValidity();
+				return;
+			}
+
+			var formData = new FormData(tcoForm);
+			formData.append('action', 'immensive_tco_form');
+			formData.append('nonce', window.immensiveContact.tcoNonce);
+
+			if (tcoSubmit) {
+				tcoSubmit.disabled = true;
+			}
+			tcoSetStatus('', false);
+
+			fetch(window.immensiveContact.ajaxUrl, {
+				method: 'POST',
+				credentials: 'same-origin',
+				body: formData
+			})
+				.then(function (res) {
+					return res.json();
+				})
+				.then(function (json) {
+					if (json && json.success) {
+						tcoSetStatus('Grazie! Ti invieremo il report personalizzato al più presto.', false);
+					} else {
+						tcoSetStatus((json && json.data && json.data.message) || 'Invio non riuscito. Riprova più tardi.', true);
+					}
+				})
+				.catch(function () {
+					tcoSetStatus('Invio non riuscito. Controlla la connessione e riprova.', true);
+				})
+				.finally(function () {
+					if (tcoSubmit) {
+						tcoSubmit.disabled = false;
+					}
+				});
+		});
+	}
+
 	// Demo request popup (product pages' "Richiedi Demo" CTA) —
 	// template-parts/demo-modal.php + immensive_handle_demo_form() in
 	// functions.php. Same AJAX-submit pattern as the Contatti form above,

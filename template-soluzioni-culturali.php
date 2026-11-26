@@ -102,18 +102,17 @@ get_header();
 				</div>
 			</div>
 			<button class="vr-hit-area" type="button" aria-label="<?php esc_attr_e( 'Mostra o nascondi il visore VR', 'immensive' ); ?>" aria-pressed="false"></button>
-			<div class="vr-caption" aria-hidden="true"><?php esc_html_e( 'Patrimonio culturale.', 'immensive' ); ?><br><?php esc_html_e( 'Nuove dimensioni.', 'immensive' ); ?></div>
 			<div class="shell">
 				<p class="ih-new-top"><?php esc_html_e( 'Immensive / Soluzioni Culturali Creative', 'immensive' ); ?></p>
-				<h1><?php esc_html_e( 'Diamo forma', 'immensive' ); ?><br><?php esc_html_e( 'alle idee.', 'immensive' ); ?><br><span class="hero-outline"><?php esc_html_e( 'Vita alle', 'immensive' ); ?><br><span class="hero-green"><?php esc_html_e( 'esperienze.', 'immensive' ); ?></span></span></h1>
+				<h1><?php esc_html_e( 'Diamo forma', 'immensive' ); ?><br><?php esc_html_e( 'alle idee.', 'immensive' ); ?><br><span class="hero-green"><?php esc_html_e( 'Vita alle', 'immensive' ); ?><br><span class="hero-green"><?php esc_html_e( 'esperienze.', 'immensive' ); ?></span></span></h1>
 				<p class="ih-new-copy"><?php esc_html_e( 'Diamo nuova vita al patrimonio attraverso esperienze da esplorare. Narrazione, ricostruzione digitale e interazione avvicinano le persone a musei, luoghi e territori.', 'immensive' ); ?></p>
 				<div class="ih-new-actions">
 					<a class="ih-btn ih-btn--solid" href="#progetti-cultura"><?php esc_html_e( 'Esplora i progetti', 'immensive' ); ?></a>
 					<a class="ih-btn ih-btn--outline" href="<?php echo esc_url( $immensive_contatti_url ); ?>"><?php esc_html_e( 'Parliamo del tuo progetto', 'immensive' ); ?></a>
 				</div>
 				<div class="ih-hero-base">
-					<p><?php esc_html_e( 'Patrimonio, persone,', 'immensive' ); ?><br><?php esc_html_e( 'nuove prospettive.', 'immensive' ); ?></p>
 					<a class="scroll-cue" href="#progetti-cultura"><?php esc_html_e( 'Scorri per esplorare', 'immensive' ); ?> <span aria-hidden="true"></span>↓</a>
+					<p><?php esc_html_e( 'Patrimonio, persone,', 'immensive' ); ?><br><?php esc_html_e( 'nuove prospettive.', 'immensive' ); ?></p>
 				</div>
 			</div>
 		</section>
@@ -125,7 +124,6 @@ get_header();
 					<h2 class="page-title"><?php esc_html_e( 'La cultura diventa esperienza', 'immensive' ); ?></h2>
 					<div class="body-copy">
 						<p><?php esc_html_e( 'Un luogo da conoscere, una storia da comprendere, un patrimonio da condividere. Ogni esperienza parte dai contenuti e dal pubblico a cui si rivolge.', 'immensive' ); ?></p>
-						<p><?php esc_html_e( 'Progettiamo soluzioni culturali creative per rendere musei, siti archeologici, monumenti e itinerari accessibili ed esplorabili con modalità nuove.', 'immensive' ); ?></p>
 					</div>
 					<p class="svz-cta"><a class="ih-btn ih-btn--ghost-dark" href="#progetti-cultura"><?php esc_html_e( 'Esplora i progetti', 'immensive' ); ?></a></p>
 				</div>
@@ -140,7 +138,7 @@ get_header();
 			</div>
 		</section>
 
-		<section class="project-gallery" id="progetti-cultura">
+		<section class="project-gallery home-selection" id="progetti-cultura">
 			<div class="shell">
 				<div class="eyebrow"><?php esc_html_e( 'Progetti realizzati', 'immensive' ); ?></div>
 				<h2><?php esc_html_e( 'Il patrimonio,', 'immensive' ); ?><br><?php esc_html_e( 'messo in esperienza.', 'immensive' ); ?></h2>

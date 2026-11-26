@@ -47,7 +47,6 @@ get_header();
 		<div class="ih-wr__sticky">
 			<div class="ih-wr__headwrap">
 				<h2 class="ih-wr__heading">PERCHÉ RIVENDERE<br>CON IMMENSIVE</h2>
-				<span class="ih-wr__badge" aria-hidden="true"></span>
 			</div>
 		</div>
 

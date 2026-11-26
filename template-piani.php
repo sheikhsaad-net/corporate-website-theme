@@ -281,6 +281,7 @@ get_header();
 					<button type="button" class="ih-btn ih-btn--ghost-dark ih-tco__refresh"><?php esc_html_e( 'Aggiorna Risultati', 'immensive' ); ?></button>
 					<button type="submit" class="ih-btn ih-btn--solid ih-tco__submit"><?php esc_html_e( 'Genera il mio Report', 'immensive' ); ?></button>
 				</div>
+				<p class="ih-tco__status" id="ih-tco-status" role="status" hidden style="margin-top:14px;font-size:.95rem;"></p>
 			</form>
 		</div>
 	</section>

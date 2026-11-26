@@ -57,21 +57,25 @@ get_header();
 		</div>
 	</section>
 
-	<section class="about-mission" id="missione">
+	<section class="about-mission metaverse-mission" id="missione">
 		<div class="shell">
-			<div class="eyebrow"><?php esc_html_e( 'La nostra missione', 'immensive' ); ?></div>
-			<h2><?php esc_html_e( 'Dalle idee', 'immensive' ); ?><br><?php esc_html_e( 'all’esperienza.', 'immensive' ); ?></h2>
-			<div class="mission-stage">
-				<figure class="about-photo">
-					<img src="<?php echo esc_url( $immensive_img . 'chi-siamo/missione.webp' ); ?>" alt="<?php esc_attr_e( 'Un nastro scultoreo in vetro fumé prende forma da filamenti digitali, illuminato da accenti verdi', 'immensive' ); ?>" loading="lazy" width="1122" height="1402">
+			<div class="metaverse-composition">
+				<div class="eyebrow"><?php esc_html_e( 'La nostra missione', 'immensive' ); ?></div>
+				<h2><?php esc_html_e( 'Dalle idee', 'immensive' ); ?><br><?php esc_html_e( 'all’esperienza.', 'immensive' ); ?></h2>
+				<figure class="about-photo metaverse-scene">
+					<div class="metaverse-horizon" aria-hidden="true"></div>
+					<div class="metaverse-shadow" aria-hidden="true"></div>
+					<div class="metaverse-parallax"><div class="metaverse-float"><img class="metaverse-image" src="<?php echo esc_url( $immensive_img . 'chi-siamo/missione-metaverso.webp' ); ?>" width="1536" height="1024" alt="<?php esc_attr_e( 'Un grande mondo sospeso in vetro trasparente, con portali e percorsi illuminati dal verde Immensive', 'immensive' ); ?>" loading="lazy" decoding="async"></div></div>
+					<div class="metaverse-dust" aria-hidden="true"><i style="--x:14%;--y:35%;--duration:7s;--delay:-0s"></i><i style="--x:24%;--y:64%;--duration:8s;--delay:-0.8s"></i><i style="--x:35%;--y:23%;--duration:9s;--delay:-1.6s"></i><i style="--x:43%;--y:74%;--duration:7s;--delay:-2.4s"></i><i style="--x:57%;--y:19%;--duration:8s;--delay:-3.2s"></i><i style="--x:65%;--y:69%;--duration:9s;--delay:-4s"></i><i style="--x:77%;--y:31%;--duration:7s;--delay:-4.8s"></i><i style="--x:85%;--y:58%;--duration:8s;--delay:-5.6s"></i></div>
+					<div class="metaverse-glass" aria-hidden="true"></div>
 				</figure>
-				<div class="about-copy">
-					<span class="mission-kicker"><?php esc_html_e( 'Tecnologia, nella pratica.', 'immensive' ); ?></span>
-					<h3><?php esc_html_e( 'Creare strumenti.', 'immensive' ); ?><br><?php esc_html_e( 'Aprire possibilità.', 'immensive' ); ?></h3>
-					<p><?php esc_html_e( 'Trasformiamo le idee in esperienze e strumenti digitali che le persone possano usare: per imparare, lavorare, esplorare un luogo o scoprire una storia.', 'immensive' ); ?></p>
-					<p><?php esc_html_e( 'Ascoltiamo le esigenze, progettiamo l’esperienza e sviluppiamo la soluzione. Realtà estesa, software e intelligenza artificiale entrano in gioco quando servono a raggiungere l’obiettivo.', 'immensive' ); ?></p>
-					<p class="svz-cta svz-cta--left"><a class="ih-btn ih-btn--outline" href="<?php echo esc_url( home_url( '/servizi/#servizi' ) ); ?>"><?php esc_html_e( 'Scopri cosa sviluppiamo', 'immensive' ); ?></a></p>
-				</div>
+			</div>
+			<div class="metaverse-mission-copy">
+				<span class="mission-kicker"><?php esc_html_e( 'Tecnologia, nella pratica.', 'immensive' ); ?></span>
+				<h3><?php esc_html_e( 'Creare strumenti. Aprire possibilità.', 'immensive' ); ?></h3>
+				<p><?php esc_html_e( 'Trasformiamo le idee in esperienze e strumenti digitali che le persone possano usare: per imparare, lavorare, esplorare un luogo o scoprire una storia.', 'immensive' ); ?></p>
+				<p><?php esc_html_e( 'Ascoltiamo le esigenze, progettiamo l’esperienza e sviluppiamo la soluzione. Realtà estesa, software e intelligenza artificiale entrano in gioco quando servono a raggiungere l’obiettivo.', 'immensive' ); ?></p>
+				<a class="ih-btn ih-btn--solid" href="<?php echo esc_url( home_url( '/servizi/#servizi' ) ); ?>"><?php esc_html_e( 'Scopri cosa sviluppiamo', 'immensive' ); ?></a>
 			</div>
 		</div>
 	</section>

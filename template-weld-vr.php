@@ -85,6 +85,7 @@ get_header();
 				<img src="<?php echo esc_url( $immensive_img . 'hero-weld-vr.webp' ); ?>" alt="Weld VR Simulator — guarda il video dimostrativo" loading="lazy" width="1080" height="608">
 				<button type="button" class="ih-pfunziona__video" data-video-src="https://youtu.be/Prhx4C9FEuY" aria-label="<?php esc_attr_e( 'Riproduci il video Weld VR', 'immensive' ); ?>"><span class="ih-pfunziona__play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6v12l9-6z" fill="currentColor"/></svg></span></button>
 			</div>
+			<?php get_template_part( 'template-parts/product-brochure', null, array( 'download' => 'https://www.immensive.it/brochure/weldvr/brochure_weld.pdf', 'browse' => 'https://www.immensive.it/brochure/weldvr/#page/1' ) ); ?>
 		</div>
 	</section>
 
@@ -496,28 +497,33 @@ get_header();
 			$immensive_dettagli = array(
 				array(
 					'label' => 'Pinza portaelettrodo',
-					'image' => 'weld-vr-elettrodo.webp',
+					'image' => 'weld-vr-simulazione-elettrodo.webp',
 					'desc'  => 'Pinza portaelettrodo con simulazione consumo',
 				),
 				array(
 					'label' => 'Sistema rotante',
-					'image' => 'weld-vr-sistema-rotante.webp',
+					'image' => 'weld-vr-angolo-saldatura.webp',
 					'desc'  => 'Sistema rotante per simulazione dell’angolazione dell’elettrodo',
 				),
 				array(
 					'label' => 'Stand supporto',
-					'image' => 'weld-vr-stand.webp',
+					'image' => 'weld-vr-stand-animato.webp',
 					'desc'  => 'Stand supporto per tutte le posizioni come da norma UNI EN ISO 9606-1',
 				),
 				array(
 					'label' => 'Giunti fisici',
-					'image' => 'weld-vr-giunti.webp',
+					'image' => 'weld-vr-giunti-fisici.webp',
 					'desc'  => 'Giunti fisici per tutte le tipologie disponibili nel software',
 				),
 				array(
 					'label' => 'Weaving patterns',
 					'image' => 'weld-vr-weaving.webp',
 					'desc'  => 'Weaving Patterns: guide visive alle trame di saldatura',
+				),
+				array(
+					'label' => 'Analisi saldatura',
+					'image' => 'weld-vr-analisi-report.webp',
+					'desc'  => 'Al termine di ogni esercizio il simulatore genera in automatico un report con punteggio su 100, visuale 3D del cordone, grafici e un’analisi guidata degli errori.',
 				),
 			);
 			?>

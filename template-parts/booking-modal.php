@@ -23,7 +23,7 @@ $immensive_bk = wp_parse_args(
 	isset( $args ) && is_array( $args ) ? $args : array(),
 	array(
 		'eyebrow' => __( 'Prenota online', 'immensive' ),
-		'title'   => __( 'Prenota una call di 30 minuti', 'immensive' ),
+		'title'   => __( 'Prenota una call', 'immensive' ),
 		'sub'     => __( 'Scegli giorno e orario: ti confermiamo l’appuntamento via email.', 'immensive' ),
 		'points'  => array(),
 		'extra'   => array(),
@@ -61,7 +61,7 @@ $immensive_bk = wp_parse_args(
 				<ul class="ih-bk__meta">
 					<li>
 						<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-						<?php esc_html_e( '30 minuti', 'immensive' ); ?>
+						<span data-bk-minutes><?php esc_html_e( '30 minuti', 'immensive' ); ?></span>
 					</li>
 					<li>
 						<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6.5" width="12" height="11" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="m15 11 6-3.5v9L15 13" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -112,6 +112,8 @@ $immensive_bk = wp_parse_args(
 						<h3><?php esc_html_e( 'Scegli la data', 'immensive' ); ?></h3>
 						<p><?php esc_html_e( 'Seleziona un giorno dal calendario: puoi prenotare da oggi in poi. Dopo la data sceglierai l’orario.', 'immensive' ); ?></p>
 					</header>
+
+					<p class="ih-bk__error" data-bk-loadnote role="status" hidden></p>
 
 					<div class="ih-bk__cal">
 						<div class="ih-bk__cal-bar">
@@ -214,9 +216,9 @@ $immensive_bk = wp_parse_args(
 							<span><?php esc_html_e( 'Autorizzo il trattamento dei miei dati personali ai sensi del Regolamento UE 2016/679 (GDPR).', 'immensive' ); ?></span>
 						</label>
 
-						<p class="ih-bk__error" data-bk-error role="alert" hidden><?php esc_html_e( 'Controlla i campi evidenziati per completare la prenotazione.', 'immensive' ); ?></p>
+						<p class="ih-bk__error" data-bk-error role="alert" hidden><?php esc_html_e( 'Controlla i campi evidenziati per inviare la richiesta.', 'immensive' ); ?></p>
 
-						<button type="submit" class="ih-btn ih-btn--solid ih-bk__submit"><?php esc_html_e( 'Conferma prenotazione', 'immensive' ); ?></button>
+						<button type="submit" class="ih-btn ih-btn--solid ih-bk__submit"><?php esc_html_e( 'Invia richiesta', 'immensive' ); ?></button>
 					</form>
 				</div>
 
@@ -226,8 +228,8 @@ $immensive_bk = wp_parse_args(
 					<div class="ih-bk__done-mark" aria-hidden="true">
 						<svg viewBox="0 0 80 80" fill="none"><circle class="c" cx="40" cy="40" r="34" stroke="currentColor" stroke-width="2.4"/><path class="t" d="m25 41 10.5 10.5L56 29.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 					</div>
-					<h3><?php esc_html_e( 'Prenotazione ricevuta!', 'immensive' ); ?></h3>
-					<p class="ih-bk__done-sub"><?php esc_html_e( 'Ti abbiamo riservato questo appuntamento. Riceverai a breve una email di conferma con il link alla videochiamata.', 'immensive' ); ?></p>
+					<h3><?php esc_html_e( 'Richiesta ricevuta!', 'immensive' ); ?></h3>
+					<p class="ih-bk__done-sub"><?php esc_html_e( 'Abbiamo ricevuto la tua richiesta. L’appuntamento sarà confermato dal nostro team: riceverai una email di conferma con il link alla videochiamata.', 'immensive' ); ?></p>
 					<div class="ih-bk__ticket">
 						<p class="ih-bk__ticket-topic" data-bk-done-topic></p>
 						<p class="ih-bk__ticket-when"><strong data-bk-done-date></strong><span data-bk-done-time></span></p>

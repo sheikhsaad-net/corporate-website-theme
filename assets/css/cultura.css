@@ -708,7 +708,6 @@
 .svz .vr-hero .hero-outline{color:#8EB826}
 .svz .vr-hero .ih-hero-base{position:relative;z-index:4;padding-top:50px}
 .svz .vr-hero .vr-caption{position:absolute;bottom:17%;right:6.5%;z-index:5;max-width:21ch;text-align:right;font:400 8px/1.8 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.15em;color:#8e9586;pointer-events:none}
-.svz .vr-hero .vr-caption:before{content:'';display:block;width:25px;height:1px;background:#8EB826;margin:0 0 14px auto}
 @media(min-width:1600px){.svz .vr-hero.immersive-hero[data-page=cultura] h1{font-size:140px}
 .svz .vr-hero .ih-new-copy{font-size:15px;max-width:460px}
 .svz .vr-stage .vr-object{height:112%;bottom:-22%}}
@@ -1460,3 +1459,10 @@
 .svz a.ih-btn--ghost-dark{color:#101010}
 /* Hero accent words in brand green (beats the all-spans-white hero rule above; the split-word JS wraps words in spans) */
 .svz .immersive-hero h1 .hero-green,.svz .immersive-hero h1 .hero-green span{color:#8EB826}
+.svz .vr-hero .ih-hero-base p{text-align:right}
+/* Project tiles: 3 per row on desktop (overrides the 2-col rule above) */
+@media(min-width:951px){.svz .project-gallery .project-tiles,.svz .project-gallery.home-selection .project-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svz .project-gallery .ih-sccp,.svz .project-gallery.home-selection .ih-sccp{aspect-ratio:4/3;border-radius:18px}
+.svz .project-gallery .ih-sccp__bar,.svz .home-selection .ih-sccp__bar{padding:18px 20px;gap:12px;min-height:80px}
+.svz .project-gallery .ih-sccp__title,.svz .home-selection .ih-sccp__title{font-size:14px}
+.svz .project-gallery .ih-sccp__pill,.svz .home-selection .ih-sccp__pill{font-size:11px;padding:7px 11px}}

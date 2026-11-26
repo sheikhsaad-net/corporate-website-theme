@@ -62,6 +62,7 @@ function immensive_ih_templates() {
 		'template-ricerca-sviluppo.php',
 		'template-academy.php',
 		'template-legale.php',
+		'template-blog.php',
 	);
 }
 
@@ -218,6 +219,8 @@ function immensive_scripts() {
 					'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
 					'nonce'     => wp_create_nonce( 'immensive_contact_form' ),
 					'demoNonce' => wp_create_nonce( 'immensive_demo_form' ),
+					'tcoNonce'  => wp_create_nonce( 'immensive_tco_form' ),
+					'bookingNonce' => wp_create_nonce( 'immensive_booking_form' ),
 				)
 			);
 		}
@@ -351,6 +354,52 @@ function immensive_chi_siamo_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'immensive_chi_siamo_assets', 20 );
 
+/** Blog: prototype layout styles and category filter, this template only. */
+function immensive_blog_assets() {
+	if ( ! is_page_template( 'template-blog.php' ) ) {
+		return;
+	}
+	$immensive_dir = get_template_directory();
+	$immensive_uri = get_template_directory_uri();
+	wp_enqueue_style(
+		'immensive-blog',
+		$immensive_uri . '/assets/css/blog.css',
+		array( 'immensive-homepage' ),
+		filemtime( $immensive_dir . '/assets/css/blog.css' )
+	);
+	wp_enqueue_script(
+		'immensive-blog',
+		$immensive_uri . '/assets/js/blog.js',
+		array(),
+		filemtime( $immensive_dir . '/assets/js/blog.js' ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'immensive_blog_assets', 20 );
+
+/**
+ * Count a view of a single post (`immensive_views` meta). It feeds the "most
+ * read" featured slot on the blog page. Skips bots, previews and editors, and
+ * counts a visitor once per post every 6 hours (cookie).
+ */
+function immensive_count_post_views() {
+	if ( ! is_singular( 'post' ) || is_preview() || is_user_logged_in() ) {
+		return;
+	}
+	$ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
+	if ( '' === $ua || preg_match( '/bot|crawl|spider|slurp|preview|facebookexternalhit/i', $ua ) ) {
+		return;
+	}
+	$post_id = get_queried_object_id();
+	$cookie  = 'immensive_viewed_' . $post_id;
+	if ( isset( $_COOKIE[ $cookie ] ) ) {
+		return;
+	}
+	update_post_meta( $post_id, 'immensive_views', (int) get_post_meta( $post_id, 'immensive_views', true ) + 1 );
+	setcookie( $cookie, '1', time() + 6 * HOUR_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
+}
+add_action( 'template_redirect', 'immensive_count_post_views' );
+
 /** Return responsive image data for a portfolio card attachment. */
 function immensive_portfolio_thumbnail_data( $attachment_id ) {
 	$immensive_file = get_attached_file( $attachment_id );
@@ -450,6 +499,80 @@ function immensive_portfolio_meta_description() {
 add_action( 'wp_head', 'immensive_portfolio_meta_description', 2 );
 
 /**
+ * Sends a website form submission to the Immensive platform (app.immensive.it),
+ * server to server, so the browser never sees the secret key.
+ *
+ * Configure in wp-config.php:
+ *   define( 'IMMENSIVE_PLATFORM_URL', 'https://app.immensive.it' );
+ *   define( 'IMMENSIVE_PLATFORM_KEY', '<same value as WEBSITE_API_KEY in the platform .env>' );
+ *
+ * Returns true when the platform stored the submission. Never throws: the
+ * callers keep emailing info@immensive.it, so a platform outage loses nothing.
+ *
+ * @param string $type   contatti | demo | tco | booking.
+ * @param array  $fields name, email, phone, company, message (main columns).
+ * @param array  $data   Any other answers of the form (stored as key/value).
+ */
+function immensive_platform_request( $method, $path, array $body = array() ) {
+	if ( ! defined( 'IMMENSIVE_PLATFORM_URL' ) || ! defined( 'IMMENSIVE_PLATFORM_KEY' ) || '' === IMMENSIVE_PLATFORM_KEY ) {
+		return array( 'code' => 0, 'json' => array() );
+	}
+
+	$immensive_args = array(
+		'timeout' => 8,
+		'headers' => array(
+			'Accept'          => 'application/json',
+			'Content-Type'    => 'application/json',
+			'X-Immensive-Key' => IMMENSIVE_PLATFORM_KEY,
+		),
+	);
+	if ( 'POST' === $method ) {
+		$immensive_args['body'] = wp_json_encode( $body );
+		$immensive_response     = wp_remote_post( untrailingslashit( IMMENSIVE_PLATFORM_URL ) . $path, $immensive_args );
+	} else {
+		$immensive_response = wp_remote_get( untrailingslashit( IMMENSIVE_PLATFORM_URL ) . $path, $immensive_args );
+	}
+
+	if ( is_wp_error( $immensive_response ) ) {
+		error_log( 'Immensive platform request failed: ' . $immensive_response->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		return array( 'code' => 0, 'json' => array() );
+	}
+
+	$immensive_code = (int) wp_remote_retrieve_response_code( $immensive_response );
+	$immensive_json = json_decode( wp_remote_retrieve_body( $immensive_response ), true );
+	if ( $immensive_code >= 400 ) {
+		error_log( 'Immensive platform rejected ' . $path . ' (HTTP ' . $immensive_code . '): ' . wp_remote_retrieve_body( $immensive_response ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+	}
+
+	return array(
+		'code' => $immensive_code,
+		'json' => is_array( $immensive_json ) ? $immensive_json : array(),
+	);
+}
+
+function immensive_send_to_platform( $type, array $fields, array $data = array(), array $extra = array() ) {
+	$immensive_remote_ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$immensive_referer   = wp_get_raw_referer();
+
+	$immensive_result = immensive_platform_request(
+		'POST',
+		'/api/website/forms',
+		array_merge(
+			array(
+				'type'       => $type,
+				'data'       => $data,
+				'source_url' => $immensive_referer ? $immensive_referer : '',
+				'ip'         => $immensive_remote_ip,
+			),
+			$fields,
+			$extra
+		)
+	);
+
+	return 201 === $immensive_result['code'];
+}
+
+/**
  * Contact form handler for template-contatti.php's #ih-cont-form.
  *
  * The form submits via fetch() to admin-ajax.php (see homepage.js) instead
@@ -536,7 +659,19 @@ function immensive_handle_contact_form() {
 		array( 'Reply-To: ' . $immensive_nome . ' ' . $immensive_cognome . ' <' . $immensive_email . '>' )
 	);
 
-	if ( ! $immensive_sent ) {
+	$immensive_stored = immensive_send_to_platform(
+		'contatti',
+		array(
+			'name'    => trim( $immensive_nome . ' ' . $immensive_cognome ),
+			'email'   => $immensive_email,
+			'phone'   => $immensive_telefono,
+			'company' => $immensive_societa,
+			'message' => $immensive_messaggio,
+		),
+		array( 'settore' => $immensive_settore )
+	);
+
+	if ( ! $immensive_sent && ! $immensive_stored ) {
 		wp_send_json_error(
 			array( 'message' => __( 'Invio non riuscito. Riprova più tardi o scrivici direttamente a info@immensive.it.', 'immensive' ) )
 		);
@@ -635,7 +770,22 @@ function immensive_handle_demo_form() {
 		array( 'Reply-To: ' . $immensive_nome . ' <' . $immensive_email . '>' )
 	);
 
-	if ( ! $immensive_sent ) {
+	$immensive_stored = immensive_send_to_platform(
+		'demo',
+		array(
+			'name'    => $immensive_nome,
+			'email'   => $immensive_email,
+			'phone'   => $immensive_telefono,
+			'company' => $immensive_azienda,
+			'message' => $immensive_messaggio,
+		),
+		array(
+			'citta'    => $immensive_citta,
+			'prodotto' => $immensive_prodotto,
+		)
+	);
+
+	if ( ! $immensive_sent && ! $immensive_stored ) {
 		wp_send_json_error(
 			array( 'message' => __( 'Invio non riuscito. Riprova più tardi o scrivici direttamente a info@immensive.it.', 'immensive' ) )
 		);
@@ -647,6 +797,275 @@ function immensive_handle_demo_form() {
 }
 add_action( 'wp_ajax_immensive_demo_form', 'immensive_handle_demo_form' );
 add_action( 'wp_ajax_nopriv_immensive_demo_form', 'immensive_handle_demo_form' );
+
+/**
+ * Shared tail of the TCO and booking handlers: emails info@immensive.it and
+ * pushes to the platform, then answers the AJAX request. Succeeds when at
+ * least one of the two worked.
+ *
+ * @param string $type    tco | booking.
+ * @param string $subject Email subject.
+ * @param array  $fields  Main columns for the platform.
+ * @param array  $data    Extra answers (label => value), also used in the email body.
+ */
+function immensive_finish_form( $type, $subject, array $fields, array $data ) {
+	$immensive_lines = array(
+		'Nome: ' . $fields['name'],
+		'Email: ' . $fields['email'],
+	);
+	if ( ! empty( $fields['phone'] ) ) {
+		$immensive_lines[] = 'Telefono: ' . $fields['phone'];
+	}
+	if ( ! empty( $fields['company'] ) ) {
+		$immensive_lines[] = 'Azienda o istituto: ' . $fields['company'];
+	}
+	foreach ( $data as $immensive_label => $immensive_value ) {
+		if ( '' !== (string) $immensive_value ) {
+			$immensive_lines[] = $immensive_label . ': ' . $immensive_value;
+		}
+	}
+	if ( ! empty( $fields['message'] ) ) {
+		$immensive_lines[] = '';
+		$immensive_lines[] = 'Messaggio:';
+		$immensive_lines[] = $fields['message'];
+	}
+
+	$immensive_sent = wp_mail(
+		apply_filters( 'immensive_demo_form_recipient', 'info@immensive.it' ),
+		$subject,
+		implode( "\n", $immensive_lines ),
+		array( 'Reply-To: ' . $fields['name'] . ' <' . $fields['email'] . '>' )
+	);
+
+	$immensive_stored = immensive_send_to_platform( $type, $fields, $data );
+
+	if ( ! $immensive_sent && ! $immensive_stored ) {
+		wp_send_json_error(
+			array( 'message' => __( 'Invio non riuscito. Riprova più tardi o scrivici direttamente a info@immensive.it.', 'immensive' ) )
+		);
+	}
+
+	wp_send_json_success(
+		array( 'message' => __( 'Grazie! Ti risponderemo al più presto.', 'immensive' ) )
+	);
+}
+
+/**
+ * TCO calculator ("Genera il mio Report", template-piani.php #ih-tco-form).
+ */
+function immensive_handle_tco_form() {
+	check_ajax_referer( 'immensive_tco_form', 'nonce' );
+
+	if ( ! empty( $_POST['website'] ) ) {
+		wp_send_json_success();
+	}
+
+	$immensive_field = function ( $key ) {
+		return isset( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : '';
+	};
+
+	$immensive_nome     = $immensive_field( 'nome' );
+	$immensive_cognome  = $immensive_field( 'cognome' );
+	$immensive_email    = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$immensive_telefono = $immensive_field( 'telefono' );
+
+	$immensive_errors = array();
+	if ( '' === $immensive_nome ) {
+		$immensive_errors[] = 'nome';
+	}
+	if ( '' === $immensive_cognome ) {
+		$immensive_errors[] = 'cognome';
+	}
+	if ( '' === $immensive_telefono ) {
+		$immensive_errors[] = 'telefono';
+	}
+	if ( '' === $immensive_email || ! is_email( $immensive_email ) ) {
+		$immensive_errors[] = 'email';
+	}
+	if ( $immensive_errors ) {
+		wp_send_json_error(
+			array(
+				'message' => __( 'Controlla i campi obbligatori e riprova.', 'immensive' ),
+				'fields'  => $immensive_errors,
+			)
+		);
+	}
+
+	$immensive_full = trim( $immensive_nome . ' ' . $immensive_cognome );
+
+	immensive_finish_form(
+		'tco',
+		sprintf( '[Sito Immensive] Calcolatore TCO da %s', $immensive_full ),
+		array(
+			'name'    => $immensive_full,
+			'email'   => $immensive_email,
+			'phone'   => $immensive_telefono,
+			'company' => '',
+			'message' => '',
+		),
+		array(
+			'tipo_struttura' => $immensive_field( 'tipo_struttura' ),
+			'mesi_corsi'     => $immensive_field( 'mesi' ),
+			'costo_corso'    => $immensive_field( 'costo_corso' ),
+			'ha_laboratorio' => $immensive_field( 'ha_laboratorio' ),
+			'media_corsisti' => $immensive_field( 'media_corsisti' ),
+			'prodotto'       => $immensive_field( 'prodotto' ),
+			'hardware'       => $immensive_field( 'hardware' ),
+		)
+	);
+}
+add_action( 'wp_ajax_immensive_tco_form', 'immensive_handle_tco_form' );
+add_action( 'wp_ajax_nopriv_immensive_tco_form', 'immensive_handle_tco_form' );
+
+/**
+ * "Prenota una call" popup (template-parts/booking-modal.php + booking.js).
+ */
+function immensive_handle_booking_form() {
+	check_ajax_referer( 'immensive_booking_form', 'nonce' );
+
+	if ( ! empty( $_POST['website'] ) ) {
+		wp_send_json_success();
+	}
+
+	$immensive_field = function ( $key ) {
+		return isset( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : '';
+	};
+
+	$immensive_nome     = $immensive_field( 'nome' );
+	$immensive_email    = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$immensive_telefono = $immensive_field( 'telefono' );
+	$immensive_privacy  = ! empty( $_POST['privacy'] );
+	$immensive_slot     = (int) $immensive_field( 'slot_ms' ); // milliseconds since epoch (UTC).
+
+	$immensive_errors = array();
+	if ( '' === $immensive_nome ) {
+		$immensive_errors[] = 'nome';
+	}
+	if ( '' === $immensive_email || ! is_email( $immensive_email ) ) {
+		$immensive_errors[] = 'email';
+	}
+	if ( '' === $immensive_telefono ) {
+		$immensive_errors[] = 'telefono';
+	}
+	if ( ! $immensive_privacy ) {
+		$immensive_errors[] = 'privacy';
+	}
+	if ( $immensive_slot <= 0 ) {
+		$immensive_errors[] = 'slot';
+	}
+	if ( $immensive_errors ) {
+		wp_send_json_error(
+			array(
+				'message' => __( 'Controlla i campi obbligatori e riprova.', 'immensive' ),
+				'fields'  => $immensive_errors,
+			)
+		);
+	}
+
+	$immensive_rome = new DateTimeZone( 'Europe/Rome' );
+	$immensive_when = ( new DateTime( '@' . (int) floor( $immensive_slot / 1000 ) ) )->setTimezone( $immensive_rome );
+
+	$immensive_fields = array(
+		'name'    => $immensive_nome,
+		'email'   => $immensive_email,
+		'phone'   => $immensive_telefono,
+		'company' => $immensive_field( 'azienda' ),
+		'message' => isset( $_POST['messaggio'] ) ? sanitize_textarea_field( wp_unslash( $_POST['messaggio'] ) ) : '',
+	);
+	$immensive_data   = array(
+		'argomento'     => $immensive_field( 'topic' ),
+		'interesse'     => $immensive_field( 'extra' ),
+		'data_ora_roma' => $immensive_when->format( 'd/m/Y H:i' ),
+		'timezone'      => $immensive_field( 'timezone' ),
+	);
+
+	// A booking only exists in the platform (the administrator approves it
+	// there), so unlike the other forms it must be stored there.
+	$immensive_result = immensive_platform_request(
+		'POST',
+		'/api/website/forms',
+		array_merge(
+			array(
+				'type'       => 'booking',
+				'slot_ms'    => $immensive_slot,
+				'data'       => $immensive_data,
+				'source_url' => wp_get_raw_referer() ? wp_get_raw_referer() : '',
+				'ip'         => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
+			),
+			$immensive_fields
+		)
+	);
+
+	delete_transient( 'immensive_booking_slots' );
+
+	if ( 409 === $immensive_result['code'] ) {
+		wp_send_json_error(
+			array(
+				'message' => __( 'Questo orario è appena stato occupato. Torna indietro e scegline un altro.', 'immensive' ),
+				'slot'    => true,
+			)
+		);
+	}
+
+	if ( 201 !== $immensive_result['code'] ) {
+		wp_send_json_error(
+			array( 'message' => __( 'Invio non riuscito. Riprova più tardi o scrivici direttamente a info@immensive.it.', 'immensive' ) )
+		);
+	}
+
+	// Tell the team a request is waiting for approval (the platform is the source of truth).
+	wp_mail(
+		apply_filters( 'immensive_demo_form_recipient', 'info@immensive.it' ),
+		sprintf( '[Sito Immensive] Richiesta call da approvare: %s', $immensive_nome ),
+		implode(
+			"\n",
+			array(
+				'Nome: ' . $immensive_nome,
+				'Email: ' . $immensive_email,
+				'Telefono: ' . $immensive_telefono,
+				'Data e ora (Roma): ' . $immensive_when->format( 'd/m/Y H:i' ),
+				'',
+				'Approva o rifiuta la richiesta nella piattaforma: Inbound Requests > Prenotazione call.',
+			)
+		),
+		array( 'Reply-To: ' . $immensive_nome . ' <' . $immensive_email . '>' )
+	);
+
+	wp_send_json_success(
+		array( 'message' => __( 'Richiesta inviata. Ti confermeremo l’appuntamento via email.', 'immensive' ) )
+	);
+}
+add_action( 'wp_ajax_immensive_booking_form', 'immensive_handle_booking_form' );
+add_action( 'wp_ajax_nopriv_immensive_booking_form', 'immensive_handle_booking_form' );
+
+/**
+ * Free call slots for the booking popup, read from the platform.
+ * Cached for 60 seconds so a busy page does not hit the platform on every open.
+ */
+function immensive_handle_booking_slots() {
+	check_ajax_referer( 'immensive_booking_form', 'nonce' );
+
+	$immensive_cached = get_transient( 'immensive_booking_slots' );
+	if ( is_array( $immensive_cached ) ) {
+		wp_send_json_success( $immensive_cached );
+	}
+
+	$immensive_result = immensive_platform_request( 'GET', '/api/website/availability' );
+
+	if ( 200 !== $immensive_result['code'] || ! isset( $immensive_result['json']['slots'] ) ) {
+		wp_send_json_error( array( 'message' => __( 'Impossibile caricare gli orari disponibili. Riprova più tardi.', 'immensive' ) ) );
+	}
+
+	$immensive_payload = array(
+		'minutes' => (int) ( $immensive_result['json']['minutes'] ?? 30 ),
+		'slots'   => array_map( 'floatval', (array) $immensive_result['json']['slots'] ),
+	);
+	set_transient( 'immensive_booking_slots', $immensive_payload, 60 );
+
+	wp_send_json_success( $immensive_payload );
+}
+add_action( 'wp_ajax_immensive_booking_slots', 'immensive_handle_booking_slots' );
+add_action( 'wp_ajax_nopriv_immensive_booking_slots', 'immensive_handle_booking_slots' );
 
 /**
  * Placeholder menu shown on ih pages until a real menu is assigned to the

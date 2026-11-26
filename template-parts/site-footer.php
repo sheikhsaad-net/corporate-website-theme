@@ -45,7 +45,7 @@ $immensive_img = get_template_directory_uri() . '/assets/images/';
 			</div>
 
 			<div class="ih-footer__col">
-				<h3 class="ih-footer__title"><?php esc_html_e( 'Prodotti', 'immensive' ); ?></h3>
+				<h3 class="ih-footer__title"><a class="ih-footer__title-link" href="<?php echo esc_url( home_url( '/prodotti-per-la-formazione/' ) ); ?>"><?php esc_html_e( 'Prodotti', 'immensive' ); ?></a></h3>
 				<ul class="ih-footer__links">
 					<li><a href="<?php echo esc_url( home_url( '/weld-vr/' ) ); ?>">Weld VR Simulator</a></li>
 					<li><a href="<?php echo esc_url( home_url( '/forklift-vr/' ) ); ?>">Forklift VR Simulator</a></li>
@@ -58,10 +58,10 @@ $immensive_img = get_template_directory_uri() . '/assets/images/';
 			</div>
 
 			<div class="ih-footer__col">
-				<h3 class="ih-footer__title"><?php esc_html_e( 'Altri Servizi', 'immensive' ); ?></h3>
+				<h3 class="ih-footer__title"><a class="ih-footer__title-link" href="<?php echo esc_url( home_url( '/servizi/' ) ); ?>"><?php esc_html_e( 'Servizi', 'immensive' ); ?></a></h3>
 				<ul class="ih-footer__links">
 					<li><a href="<?php echo esc_url( home_url( '/soluzioni-culturali-creative/' ) ); ?>"><?php esc_html_e( 'Soluzioni Culturali Creative', 'immensive' ); ?></a></li>
-					<li><a href="<?php echo esc_url( home_url( '/ricerca/' ) ); ?>"><?php esc_html_e( 'Ricerca', 'immensive' ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/ricerca/' ) ); ?>"><?php esc_html_e( 'Ricerca e Sviluppo', 'immensive' ); ?></a></li>
 				</ul>
 				<a class="ih-footer__title ih-footer__title--link" href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>"><?php esc_html_e( 'Portfolio', 'immensive' ); ?></a>
 				<a class="ih-footer__title ih-footer__title--link" href="<?php echo esc_url( home_url( '/contatti/' ) ); ?>"><?php esc_html_e( 'Contatti', 'immensive' ); ?></a>

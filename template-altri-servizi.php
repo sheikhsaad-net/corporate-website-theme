@@ -68,8 +68,8 @@ $immensive_services = array(
 $immensive_sectors = array(
 	array( 'title' => 'Industria e manutenzione', 'desc' => 'Simulazione operativa, supporto tecnico, visualizzazione e processi digitali.', 'href' => '' ),
 	array( 'title' => 'Formazione e sicurezza', 'desc' => 'Ambienti di apprendimento e simulatori per esercitazioni e addestramento.', 'href' => '' ),
-	array( 'title' => 'Medicale e ricerca', 'desc' => 'Applicazioni interattive, simulazione e strumenti per sperimentazione e ricerca.', 'href' => home_url( '/ricerca/' ) ),
-	array( 'title' => 'Cultura e patrimonio', 'desc' => 'Esperienze museali, ricostruzioni, storytelling e accessibilità digitale.', 'href' => home_url( '/soluzioni-culturali-creative/' ) ),
+	array( 'title' => 'Medicale e ricerca', 'desc' => 'Applicazioni interattive, simulazione e strumenti per sperimentazione e ricerca.', 'href' => '' ),
+	array( 'title' => 'Cultura e patrimonio', 'desc' => 'Esperienze museali, ricostruzioni, storytelling e accessibilità digitale.', 'href' => '' ),
 	array( 'title' => 'Architettura e prodotto', 'desc' => 'Configuratori, visualizzazioni avanzate e ambienti esplorabili.', 'href' => '' ),
 );
 
@@ -81,12 +81,12 @@ $immensive_steps = array(
 );
 
 $immensive_projects = array(
-	array( 'slug' => 'veins-catheter-simulator', 'title' => 'Veins Catheter Simulator', 'pill' => 'Software desktop', 'img' => 'official-6a05f220-veins-catheter-hero.webp' ),
-	array( 'slug' => 'ai4hot', 'title' => 'AI4HOT', 'pill' => 'Piattaforma AI/IoT', 'img' => 'official-797cee52-ai4hot.webp' ),
-	array( 'slug' => 'gragnano-experience', 'title' => 'Gragnano Experience', 'pill' => 'VR Storytelling', 'img' => 'official-b3661b8c-gragnano-via-roma-5.webp' ),
-	array( 'slug' => 'configuratore-vr', 'title' => 'Configuratore VR', 'pill' => '', 'img' => 'official-d921e01b-configuratore-vr.webp' ),
-	array( 'slug' => 'medipass', 'title' => 'Oceania', 'pill' => 'Esperienza VR/Tablet Gamificata', 'img' => 'official-ed8011a2-medipass-hero-relitto.webp' ),
-	array( 'slug' => 'museo-digitale-palazzo-serra-di-cassano', 'title' => 'Museo Digitale Palazzo Serra di Cassano', 'pill' => 'Esperienza Museale Interattiva', 'img' => 'official-dac3bdb0-museo-digitale-palazzo-serra-di-cassano.webp' ),
+	array( 'slug' => 'veins-catheter-simulator', 'title' => 'Veins Catheter Simulator', 'pill' => 'Software desktop', 'img' => 'veins-catheter-simulator.webp' ),
+	array( 'slug' => 'app-ar-per-forma-aquae', 'title' => 'Forma Aquae', 'pill' => 'App AR', 'img' => 'forma-aquae-app-ar.webp' ),
+	array( 'slug' => 'struttura-ospedaliera-italia', 'title' => 'Struttura Ospedaliera', 'pill' => 'VR Healthcare', 'img' => 'struttura-ospedaliera.webp' ),
+	array( 'slug' => 'configuratore-vr', 'title' => 'Configuratore VR', 'pill' => '', 'img' => 'configuratore-vr.webp' ),
+	array( 'slug' => 'progetto-vr-per-archiproducts', 'title' => 'Archiproducts', 'pill' => 'Progetto VR', 'img' => 'archiproducts.webp' ),
+	array( 'slug' => 'museo-digitale-palazzo-serra-di-cassano', 'title' => 'Museo Digitale Palazzo Serra di Cassano', 'pill' => 'Esperienza Museale Interattiva', 'img' => 'museo-digitale-palazzo-serra-di-cassano.webp' ),
 );
 
 $immensive_count = count( $immensive_services );
@@ -101,6 +101,7 @@ get_header();
 	<main class="svz" id="contenuto">
 
 		<section class="immersive-hero" id="inizio" data-page="servizi" aria-label="<?php esc_attr_e( 'Servizi Immensive', 'immensive' ); ?>">
+			<div class="orb-scroll-scene">
 			<div class="orb-stage" aria-hidden="true">
 				<div class="orb-fallback"></div>
 				<canvas></canvas>
@@ -113,7 +114,7 @@ get_header();
 			</div>
 			<div class="shell">
 				<p class="ih-new-top"><?php esc_html_e( 'Software · Esperienze immersive · Sistemi interattivi', 'immensive' ); ?></p>
-				<h1><?php esc_html_e( 'Le idee prendono forma.', 'immensive' ); ?><br><?php esc_html_e( 'Le soluzioni', 'immensive' ); ?> <span class="hero-green"><?php esc_html_e( 'diventano reali.', 'immensive' ); ?></span></h1>
+				<h1><?php esc_html_e( 'Le idee prendono forma.', 'immensive' ); ?><br><span class="hero-green"><?php esc_html_e( 'Le soluzioni', 'immensive' ); ?> <?php esc_html_e( 'diventano reali.', 'immensive' ); ?></span></h1>
 				<p class="ih-new-copy"><?php esc_html_e( 'Progettiamo software, esperienze immersive e sistemi interattivi per aziende ed enti. Dall’analisi alla realizzazione, scegliamo la tecnologia giusta per ogni esigenza.', 'immensive' ); ?></p>
 				<div class="ih-new-actions">
 					<a class="ih-btn ih-btn--solid" href="#servizi"><?php esc_html_e( 'Esplora i servizi', 'immensive' ); ?></a>
@@ -124,6 +125,7 @@ get_header();
 					<a class="scroll-cue" href="#servizi"><?php esc_html_e( 'Scorri per esplorare', 'immensive' ); ?> <span aria-hidden="true"></span>↓</a>
 				</div>
 			</div>
+			</div><!-- .orb-scroll-scene -->
 		</section>
 
 		<div class="ticker">
@@ -197,7 +199,6 @@ get_header();
 								<?php endif; ?>
 							</h3>
 							<p><?php echo esc_html( $immensive_sector['desc'] ); ?></p>
-							<span class="up" aria-hidden="true">↗</span>
 						</div>
 					<?php endforeach; ?>
 				</div>
