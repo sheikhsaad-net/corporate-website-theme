@@ -18,6 +18,7 @@ get_header();
 
 	<?php get_template_part( 'template-parts/site-header' ); ?>
 
+	<main id="contenuto">
 	<section class="ih-phero ih-phero--altri ih-phero--404" id="ih-hero">
 		<div class="ih-phero__bg" aria-hidden="true"></div>
 
@@ -28,7 +29,7 @@ get_header();
 
 			<div class="ih-phero__actions ih-404__actions">
 				<a class="ih-btn ih-btn--solid" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Torna alla Home', 'immensive' ); ?></a>
-				<a class="ih-btn ih-btn--ghost" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Scopri i Prodotti', 'immensive' ); ?></a>
+				<a class="ih-btn ih-btn--ghost" href="<?php echo esc_url( home_url( '/prodotti-per-la-formazione/' ) ); ?>"><?php esc_html_e( 'Scopri i Prodotti', 'immensive' ); ?></a>
 			</div>
 
 			<?php
@@ -46,6 +47,7 @@ get_header();
 			</nav>
 		</div>
 	</section>
+	</main>
 
 	<div class="ih-flow">
 

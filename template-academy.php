@@ -37,6 +37,7 @@ get_header();
 
 	<?php get_template_part( 'template-parts/site-header' ); ?>
 
+	<main id="contenuto">
 	<section class="ih-phero ih-phero--altri ih-phero--academy" id="ih-hero">
 		<div class="ih-phero__bg" aria-hidden="true"></div>
 
@@ -411,9 +412,10 @@ get_header();
 	);
 	?>
 
-	<?php get_template_part( 'template-parts/site-footer' ); ?>
-
 	</div><!-- .ih-flow -->
+	</main>
+
+	<?php get_template_part( 'template-parts/site-footer' ); ?>
 
 </div>
 

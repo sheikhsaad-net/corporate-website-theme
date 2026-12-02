@@ -46,6 +46,13 @@
 			var isOpen = nav.classList.toggle('is-open');
 			burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 		});
+		document.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape' && nav.classList.contains('is-open') && burger.getClientRects().length) {
+				nav.classList.remove('is-open');
+				burger.setAttribute('aria-expanded', 'false');
+				burger.focus();
+			}
+		});
 	}
 
 	// Mobile nav accordion — each parent item's submenu (Prodotti's mega
@@ -1262,6 +1269,21 @@
 		});
 	});
 
+	// Load the embedded map only when the visitor opens it.
+	var mapLink = document.querySelector('[data-map-load]');
+	var mapTemplate = document.querySelector('[data-map-embed]');
+	if (mapLink && mapTemplate && mapTemplate.content) {
+		mapLink.addEventListener('click', function (e) {
+			if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || mapTemplate.hidden) { return; }
+			e.preventDefault();
+			var frame = mapTemplate.content.firstElementChild.cloneNode(true);
+			mapLink.parentNode.insertBefore(frame, mapLink);
+			mapTemplate.hidden = true;
+			mapLink.textContent = mapLink.getAttribute('data-map-external-label');
+			mapLink.classList.add('is-loaded');
+		});
+	}
+
 	// Contact form (Contatti page) — AJAX submit to admin-ajax.php instead of
 	// a native POST, so the page doesn't reload and can show inline status.
 	// window.immensiveContact is localized in functions.php's immensive_scripts().
@@ -1488,13 +1510,13 @@
 	// enlarge / click-to-play behaviour on top of it.
 	var lightbox = document.getElementById('ih-lightbox');
 	if (lightbox) {
-		var lbOverlay  = lightbox.querySelector('.ih-lightbox__overlay');
 		var lbImg      = lightbox.querySelector('.ih-lightbox__img');
 		var lbCaption  = lightbox.querySelector('.ih-lightbox__caption');
 		var lbCounter  = lightbox.querySelector('.ih-lightbox__counter');
 		var lbPrev     = lightbox.querySelector('.ih-lightbox__nav--prev');
 		var lbNext     = lightbox.querySelector('.ih-lightbox__nav--next');
 		var lbCloseEls = lightbox.querySelectorAll('[data-lightbox-close]');
+		var lbCloseButton = lightbox.querySelector('.ih-lightbox__close');
 		var lbItems    = [];
 		var lbIndex    = 0;
 		var lbLastFocus = null;
@@ -1518,21 +1540,22 @@
 			if (lbNext) { lbNext.hidden = !multi; }
 		};
 
-		var lbOpen = function (items, startIndex) {
+		var lbOpen = function (items, startIndex, trigger) {
 			lbItems = items;
 			lbIndex = startIndex;
-			lbLastFocus = document.activeElement;
+			lbLastFocus = trigger;
 			lbRender();
 			lightbox.classList.add('is-open');
 			lightbox.setAttribute('aria-hidden', 'false');
 			document.body.classList.add('ih-lightbox-open');
+			lbCloseButton.focus();
 		};
 
 		var lbClose = function () {
 			lightbox.classList.remove('is-open');
 			lightbox.setAttribute('aria-hidden', 'true');
 			document.body.classList.remove('ih-lightbox-open');
-			lbImg.src = '';
+			lbImg.removeAttribute('src');
 			if (lbLastFocus && typeof lbLastFocus.focus === 'function') {
 				lbLastFocus.focus();
 			}
@@ -1557,8 +1580,18 @@
 				return;
 			}
 			if (e.key === 'Escape') { lbClose(); }
-			if (e.key === 'ArrowLeft') { lbStep(-1); }
-			if (e.key === 'ArrowRight') { lbStep(1); }
+			if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+				e.preventDefault();
+				lbStep(e.key === 'ArrowLeft' ? -1 : 1);
+			}
+			if (e.key === 'Tab') {
+				var last = lbNext && !lbNext.hidden ? lbNext : lbCloseButton;
+				if ((e.shiftKey && document.activeElement === lbCloseButton) ||
+					(!e.shiftKey && document.activeElement === last)) {
+					e.preventDefault();
+					(e.shiftKey ? last : lbCloseButton).focus();
+				}
+			}
 		});
 
 		// Swipe between images on touch devices.
@@ -1594,14 +1627,24 @@
 				};
 			});
 			imgs.forEach(function (img, i) {
-				var link = img.closest('a');
-				if (link) {
-					link.addEventListener('click', function (e) {
-						e.preventDefault();
+				var trigger = img.closest('a[href]') || img;
+				if (trigger === img) {
+					img.tabIndex = 0;
+					img.setAttribute('role', 'button');
+					if (!img.alt) {
+						img.setAttribute('aria-label', lightbox.getAttribute('data-image-label'));
+					}
+					img.addEventListener('keydown', function (e) {
+						if (e.key === 'Enter' || e.key === ' ') {
+							e.preventDefault();
+							lbOpen(items, i, trigger);
+						}
 					});
 				}
-				img.addEventListener('click', function () {
-					lbOpen(items, i);
+				trigger.setAttribute('aria-haspopup', 'dialog');
+				trigger.addEventListener('click', function (e) {
+					e.preventDefault();
+					lbOpen(items, i, trigger);
 				});
 			});
 		});
@@ -1643,7 +1686,7 @@
 				vmVideo.hidden = false;
 			}
 			if (vmFrame) {
-				vmFrame.src = '';
+				vmFrame.removeAttribute('src');
 				vmFrame.hidden = true;
 			}
 			if (vmLastFocus && typeof vmLastFocus.focus === 'function') {
@@ -1787,6 +1830,24 @@
 				close();
 			});
 		}
+	})();
+
+	/* Product "Come funziona": the video scrolls up over the pinned heading + text.
+	   Expose the text block's real height so CSS can start the video a fixed gap
+	   below it, whatever the length of each product's description. */
+	(function () {
+		var heads = document.querySelectorAll('.ih-pfunziona__head');
+		if (!heads.length) return;
+		function measure() {
+			heads.forEach(function (head) {
+				var section = head.closest('.ih-pfunziona');
+				if (section) section.style.setProperty('--pf-head-h', head.offsetHeight + 'px');
+			});
+		}
+		measure();
+		window.addEventListener('resize', measure);
+		window.addEventListener('load', measure);
+		if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 	})();
 
 })();

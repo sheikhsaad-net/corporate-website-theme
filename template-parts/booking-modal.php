@@ -172,7 +172,7 @@ $immensive_bk = wp_parse_args(
 						<p><?php esc_html_e( 'Ti servono pochi secondi: useremo questi dati per inviarti la conferma.', 'immensive' ); ?></p>
 					</header>
 
-					<form class="ih-bk__form" data-bk-form novalidate>
+					<form class="ih-bk__form" data-bk-form method="post" novalidate>
 						<div class="ih-bk__row">
 							<div class="ih-bk__field">
 								<input type="text" id="bk-nome" name="nome" placeholder=" " autocomplete="name" required>

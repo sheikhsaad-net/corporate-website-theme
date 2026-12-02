@@ -5298,7 +5298,8 @@
 .ih-faq {
 	background: var(--ih-gray-100);
 	color: var(--ih-bg);
-	padding: 2rem 0 8rem;
+	/* Even top/bottom spacing (it used to sit under the TCO calculator, hence the small top). */
+	padding: clamp(4.5rem, 8vw, 7rem) 0;
 }
 
 .ih-faq__grid {
@@ -5944,7 +5945,7 @@
    top, so its white text/logo would vanish Ã¢â‚¬â€ flip to dark until the page
    scrolls into the dark blurred state. Desktop-only for the links: on
    mobile the nav opens as a dark panel where white links are correct. */
-@media (min-width: 721px) {
+@media (min-width: 1201px) {
 	.ih--light-hero .ih-header:not(.is-scrolled) .ih-nav a {
 		color: var(--ih-bg);
 	}
@@ -8388,6 +8389,27 @@
 	filter: invert(0.9) hue-rotate(180deg) contrast(0.9) brightness(0.95);
 }
 
+.ih-cont__map-link {
+	display: grid;
+	min-height: 280px;
+	padding: 1.25rem;
+	place-items: center;
+	background: var(--ih-bg);
+	color: var(--ih-green);
+	text-align: center;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.ih-cont__map-link:focus-visible {
+	outline-offset: -5px;
+}
+
+.ih-cont__map-link.is-loaded {
+	min-height: 0;
+	padding: 0.75rem;
+}
+
 .ih-cont__heading {
 	margin: 0 0 2rem;
 	font-family: var(--ih-display);
@@ -10598,25 +10620,25 @@ body.page-template-template-electro-vr-php .ih {
 	}
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1200px) {
 	.ih-nav {
-		position: fixed;
-		inset: 64px 0 auto 0;
+		position: absolute;
+		inset: 100% 0 auto;
 		background: var(--ih-bg);
 		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 		max-height: 0;
+		visibility: hidden;
 		overflow-x: hidden;
 		overflow-y: auto;
 		transition: max-height 0.3s ease;
 		-webkit-overflow-scrolling: touch;
 	}
 
-	/* Was a flat 400px â€” too short once the Prodotti mega-menu is flattened
-	   into the accordion (measured ~540px with all 6 top-level items + 4
-	   product cards). Fills the rest of the screen below the header instead,
-	   with its own scroll for anything still taller than that. */
+	/* Keep expanded product and service menus scrollable in the viewport. */
 	.ih-nav.is-open {
-		max-height: calc(100vh - 64px);
+		max-height: calc(100vh - 72px);
+		max-height: calc(100dvh - 72px);
+		visibility: visible;
 	}
 
 	.ih-nav ul {
@@ -10630,9 +10652,25 @@ body.page-template-template-electro-vr-php .ih {
 		padding: 0.75rem 0;
 		border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 	}
+}
 
+@media (max-width: 720px) {
 	.ih-header__cta {
 		display: none;
+	}
+
+	.ih-header__inner:has(> .ih-header__cta:last-child) {
+		gap: 0.75rem;
+	}
+
+	.ih-header__inner:has(> .ih-header__cta:last-child) .ih-logo img {
+		height: clamp(24px, 7vw, 32px);
+	}
+
+	.ih-header__cta:last-child {
+		display: inline-flex;
+		padding-inline: 0.75rem;
+		font-size: 0.65rem;
 	}
 
 	/* template-prodotti.php's "Richiedi una Demo" / "Scopri i Piani" /
@@ -10643,16 +10681,11 @@ body.page-template-template-electro-vr-php .ih {
 	.ih-hero__actions {
 		display: none;
 	}
+}
 
-	/* .ih-nav is the flex:1 spacer that normally pushes the burger to the
-	   right edge, but at this width it switches to position:fixed (above)
-	   and drops out of the flex flow, and .ih-header__cta (the other
-	   margin-left:auto candidate) is hidden right above â€” so without its
-	   own auto margin here the burger would collapse in next to the logo
-	   instead of floating right. */
+@media (max-width: 1200px) {
 	.ih-burger {
 		display: inline-flex;
-		margin-left: auto;
 	}
 
 	/* Dropdown / mega menu Ã¢â‚¬â€ inline under the parent item instead of a
@@ -10697,10 +10730,15 @@ body.page-template-template-electro-vr-php .ih {
 		transition: max-height 0.35s var(--ih-ease-hover), padding-bottom 0.35s var(--ih-ease-hover);
 	}
 
-	.menu-item-has-children.is-submenu-open > .ih-dropdown,
-	.ih-nav .menu-item-has-children.is-submenu-open > .ih-mega {
+	.ih-nav.is-open .menu-item-has-children.is-submenu-open > :is(.ih-dropdown, .ih-mega) {
 		max-height: 2000px;
 		padding-bottom: 0.5rem;
+		visibility: visible;
+	}
+
+	.ih-nav:not(.is-open) .menu-item-has-children > :is(.ih-dropdown, .ih-mega),
+	.ih-nav .menu-item-has-children:not(.is-submenu-open) > :is(.ih-dropdown, .ih-mega) {
+		visibility: hidden;
 	}
 
 	.ih-dropdown__item a {
@@ -10785,6 +10823,12 @@ body.page-template-template-electro-vr-php .ih {
 	.ih-mega__card--photo .ih-mega__photo-desc,
 	.ih-mega__card--photo .ih-mega__arrow {
 		display: none;
+	}
+}
+
+@media (max-width: 720px) {
+	.ih-burger {
+		margin-left: auto;
 	}
 
 	.ih-why-grid,
@@ -12989,7 +13033,7 @@ body.ih-leaving {
 
 /* Notes 06 Nov — desktop "Prodotti" menu: a compact list (logo + name), the
    same rows the mobile accordion shows, instead of the four big white cards. */
-@media (min-width: 721px) {
+@media (min-width: 1201px) {
 	.ih-nav .ih-mega.ih-mega--cols-4 {
 		position: absolute;
 		top: calc(100% + 1rem);
@@ -13114,9 +13158,15 @@ body .ih-btn--pill:not(.ih-header__cta) {
 }
 
 @media (max-width: 480px) {
-	body .ih-btn:not(.ih-header__cta) {
+	body .ih-btn:not(.ih-header__cta),
+	body .ih-splithero__cta {
 		white-space: normal;
 		text-align: center;
+	}
+
+	body .ih-splithero__cta {
+		max-width: 100%;
+		padding-inline: 1.15rem !important;
 	}
 }
 
@@ -13241,7 +13291,7 @@ body .ih-nav .ih-mega__card:hover .ih-mega__title {
 }
 
 /* Mobile menu (dark list: logo + name): product names stay white on hover. */
-@media (max-width: 720px) {
+@media (max-width: 1200px) {
 	body .ih-nav .ih-mega__card .ih-mega__title,
 	body .ih-nav .ih-mega__card:hover .ih-mega__title,
 	body .ih-nav .ih-mega__card:focus-visible .ih-mega__title,
@@ -13249,9 +13299,13 @@ body .ih-nav .ih-mega__card:hover .ih-mega__title {
 	body .ih-nav .ih-dropdown__item a:hover {
 		color: #fff;
 	}
+
+	body .ih-header.is-over-light .ih-nav.is-open .ih-nav__link {
+		color: #fff;
+	}
 }
 
-@media (min-width: 721px) {
+@media (min-width: 1201px) {
 	body .ih--light-hero .ih-header:not(.is-scrolled) .ih-nav .ih-nav__link:hover,
 	body .ih--light-hero .ih-header:not(.is-scrolled) .ih-nav .menu-item-has-children:hover > .ih-nav__link {
 		color: var(--ih-green-dark);
@@ -13820,7 +13874,7 @@ body .ih-nav .ih-mega--cols-4 .ih-mega__card:focus-visible .ih-mega__title {
 	border-bottom-color: rgba(255, 255, 255, 0.125);
 }
 
-@media (min-width: 721px) {
+@media (min-width: 1201px) {
 	body .ih-nav .ih-nav__link,
 	body .ih-nav ul:has(> li:nth-child(5)) .ih-nav__link {
 		font-size: 13px;
@@ -13830,6 +13884,27 @@ body .ih-nav .ih-mega--cols-4 .ih-mega__card:focus-visible .ih-mega__title {
 
 	body .ih-nav ul:has(> li:nth-child(5)) {
 		gap: clamp(15px, 1.5vw, 22px);
+	}
+}
+
+@media (min-width: 1201px) and (max-width: 1350px) {
+	.ih-header__inner {
+		padding-inline: 1.5rem;
+		gap: 1.25rem;
+	}
+
+	.ih-header__inner .ih-logo img {
+		height: 28px;
+	}
+
+	.ih-header__cta {
+		padding-inline: 0.9rem;
+		font-size: 0.68rem;
+		letter-spacing: 0.06em;
+	}
+
+	.ih-nav > ul {
+		gap: 1.5rem;
 	}
 }
 
@@ -14104,3 +14179,88 @@ body[class] .ih-phero--light .ih-btn--ghost.ih-btn--ghost:hover{color:var(--ih-b
 .ih-crane-contexts .cx-module-label .ih-pdota__card-check{margin-top:0;color:var(--accent)}
 .ih-crane-contexts .cx-bottom .ih-btn{flex-shrink:0;white-space:nowrap}
 @media (max-width:720px){.ih-crane-contexts .cx-bottom .ih-btn{width:100%;justify-content:center}}
+
+/* Product "Come funziona": more room between the description and the video. The video starts
+   a fixed gap below the pinned text (height measured in homepage.js -> --pf-head-h), instead of a
+   fixed -58vh that let long descriptions touch the video. */
+@media (min-width: 901px){.ih-pfunziona__media-wrap{margin-top:calc(-88vh + var(--pf-head-h, 30vh) + clamp(3rem, 6vh, 5rem))}}
+@media (max-width: 900px){.ih-pfunziona__media-wrap{margin-top:3.5rem}}
+
+/* ===== Crane VR: Moduli di addestramento, photo cards (replace the line-art icons) ===== */
+/* Moduli con immagini: sostituisce la precedente riga delle icone. */
+.ih-crane-contexts .cx-card{grid-template-rows:auto auto auto auto 1fr auto;padding:24px 24px 28px}
+.ih-crane-contexts .cx-photo{position:relative;display:block;width:calc(100% + 48px);aspect-ratio:16/9;margin:22px -24px 9px;padding:0;border:0;border-top:1px solid #ffffff18;border-bottom:1px solid #ffffff18;background:#171717;color:#fffefe;overflow:hidden;text-align:left}
+.ih-crane-contexts .cx-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.65,.25,1)}
+.ih-crane-contexts .cx-card h3{margin-top:14px}
+@media(min-width:1800px){.ih-crane-contexts .cx-card{padding:28px 32px 32px}.ih-crane-contexts .cx-photo{width:calc(100% + 64px);margin-left:-32px;margin-right:-32px}}
+@media(max-width:1050px) and (min-width:721px){.ih-crane-contexts .cx-wrap{width:94%}.ih-crane-contexts .cx-card{padding:20px 18px 24px}.ih-crane-contexts .cx-photo{width:calc(100% + 36px);margin-left:-18px;margin-right:-18px}.ih-crane-contexts .cx-card h3{font-size:30px}}
+@media(max-width:720px){.ih-crane-contexts .cx-card{padding:24px 24px 28px}.ih-crane-contexts .cx-photo{width:calc(100% + 48px);margin:20px -24px 10px}}
+@media(prefers-reduced-motion:reduce){.ih-crane-contexts .cx-photo img{transition:none}}
+/* Variante immagini ampie e tag glass: limitata ai moduli di addestramento. */
+.ih-crane-contexts .cx-wrap{width:min(1640px,92%)}
+.ih-crane-contexts .cx-grid{gap:24px}
+.ih-crane-contexts .cx-card{grid-template-rows:auto auto auto 1fr auto;padding:24px 24px 28px}
+.ih-crane-contexts .cx-top{position:absolute;inset:16px 16px auto;z-index:2;pointer-events:none}
+.ih-crane-contexts .cx-sector,.ih-crane-contexts .cx-number{display:inline-flex;align-items:center;justify-content:center;min-height:36px;border:1px solid #ffffff65;border-radius:999px;background:linear-gradient(135deg,#ffffff30,#ffffff0c),#10101032;-webkit-backdrop-filter:blur(18px) saturate(125%);backdrop-filter:blur(18px) saturate(125%);box-shadow:inset 0 1px 0 #ffffff40,0 4px 18px #0002;color:#fffefe;text-shadow:0 1px 4px #0006;font:500 11px/1.4 Montserrat,Arial,sans-serif;letter-spacing:.04em;padding:8px 14px}
+.ih-crane-contexts .cx-number{min-width:36px;padding:8px 10px;font-variant-numeric:tabular-nums}
+.ih-crane-contexts .cx-photo{width:calc(100% + 48px);aspect-ratio:4/3;margin:-24px -24px 12px;border-top:0;border-radius:23px 23px 0 0}
+.ih-crane-contexts .cx-photo img{object-position:50% 50%}
+.ih-crane-contexts .cx-card h3{margin-top:14px}
+.ih-crane-contexts .cx-eyebrow{background:linear-gradient(135deg,#ffffff16,#ffffff06);border-color:#ffffff35;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #ffffff16}
+@media(min-width:1800px){.ih-crane-contexts .cx-card{padding:28px 32px 32px}.ih-crane-contexts .cx-photo{width:calc(100% + 64px);margin:-28px -32px 12px}}
+@media(max-width:1050px) and (min-width:721px){.ih-crane-contexts .cx-wrap{width:94%}.ih-crane-contexts .cx-grid{gap:16px}.ih-crane-contexts .cx-card{padding:20px 18px 24px}.ih-crane-contexts .cx-photo{width:calc(100% + 36px);margin:-20px -18px 12px}.ih-crane-contexts .cx-top{inset:12px 12px auto}.ih-crane-contexts .cx-sector{font-size:10px;padding:8px 11px}}
+@media(max-width:720px){.ih-crane-contexts .cx-wrap{width:calc(100% - 40px)}.ih-crane-contexts .cx-grid{gap:24px}.ih-crane-contexts .cx-card{padding:24px 24px 28px}.ih-crane-contexts .cx-photo{width:calc(100% + 48px);margin:-24px -24px 12px}.ih-crane-contexts .cx-card h3{font-size:37px}.ih-crane-contexts .cx-top{inset:14px 14px auto}}
+
+/* Final audit: keep the new Crane "Moduli" labels at >= 11px on phones/tablets. */
+@media (max-width: 900px){
+.ih-crane-contexts .cx-eyebrow,.ih-crane-contexts .cx-audience,.ih-crane-contexts .cx-module-label{font-size:11px}
+}
+
+/* Final audit, round 3: minimum type sizes on every device, and touch targets on tablets (<=1100px / coarse pointers). */
+html body[class] .ih-psol__price-label,
+html body[class] .ih-psol__price-unit,
+html body[class] .ih-pfc__title,
+html body[class] .ih-crane-contexts .cx-eyebrow,
+html body[class] .ih-crane-contexts .cx-audience,
+html body[class] .ih-crane-contexts .cx-sector,
+html body[class] .ih-crane-contexts .cx-module-label { font-size: max(11px, 0.6875rem); }
+html body[class] .ih-psol__card-badge { font-size: 10.5px; }
+html body[class] main.svz .ih-new-top,
+html body[class] main.svz .eyebrow,
+html body[class] main.svz .funding-kicker,
+html body[class] main.svz .funding-program,
+html body[class] main.svz .funding-open,
+html body[class] main.svz .funding-open i,
+html body[class] main.svz .service-tags span,
+html body[class] main.svz .process-phase,
+html body[class] main.svz .mission-kicker { font-size: max(11px, 0.6875rem); }
+
+@media (max-width: 1100px), (pointer: coarse) {
+	html body[class] .ih-footer__links a,
+	html body[class] .ih-footer__title--link,
+	html body[class] .ih-footer__title-link,
+	html body[class] .ih-footer__title,
+	html body[class] .ih-backlink { display: inline-block; padding-block: 0.55rem; }
+	html body[class] .ih-footer__social a { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; }
+	html body[class] .ih-pf__filter { min-height: 40px; }
+	html body[class] main.svz .funding-open,
+	html body[class] main.svz .project-link,
+	html body[class] main.svz .funding-card a { display: inline-block; padding-block: 0.6rem; }
+	html body[class] .custom-logo-link { display: inline-flex; align-items: center; min-height: 40px; }
+	html body[class] label:has(> input[type="checkbox"]) { min-height: 32px; }
+}
+@media (max-width: 1100px), (pointer: coarse) {
+	html body[class] main.svz dd a { display: inline-block; padding-block: 0.6rem; }
+}
+
+/* Final audit, round 4 */
+html body[class] main.svz dt,
+html body[class] main.svz .funding-body dt,
+html body[class] main.svz .project-meta dt { font-size: 11px; }
+html body[class] input[type="checkbox"][name*="privacy"],
+html body[class] input[type="checkbox"][id*="privacy"] { width: 20px; height: 20px; }
+@media (max-width: 1100px), (pointer: coarse) {
+	html body[class] .ih-popup__snooze { display: inline-block; padding-block: 0.7rem; }
+}
+html body[class] input[type="checkbox"][name*="privacy"],
+html body[class] input[type="checkbox"][id*="privacy"] { flex: 0 0 20px; min-width: 20px; min-height: 20px; }

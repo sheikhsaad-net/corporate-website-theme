@@ -22,6 +22,7 @@ get_header();
 
 	<?php get_template_part( 'template-parts/site-header' ); ?>
 
+	<main id="contenuto">
 	<section class="ih-hero" id="ih-hero">
 		<div class="ih-hero__glow" aria-hidden="true"></div>
 
@@ -365,9 +366,10 @@ get_header();
 
 	<?php get_template_part( 'template-parts/contact-cta' ); ?>
 
-	<?php get_template_part( 'template-parts/site-footer' ); ?>
-
 	</div><!-- .ih-flow -->
+	</main>
+
+	<?php get_template_part( 'template-parts/site-footer' ); ?>
 
 </div>
 

@@ -57,6 +57,7 @@ get_header();
 
 	<?php get_template_part( 'template-parts/site-header' ); ?>
 
+	<main id="contenuto">
 	<section class="ih-splithero" id="ih-hero">
 		<?php foreach ( $immensive_split_sides as $immensive_i => $immensive_side ) : ?>
 			<?php if ( 1 === $immensive_i ) : ?>
@@ -82,6 +83,7 @@ get_header();
 			</a>
 		<?php endforeach; ?>
 	</section>
+	</main>
 
 </div>
 

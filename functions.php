@@ -486,17 +486,42 @@ function immensive_preload_portfolio_fonts() {
 }
 add_action( 'wp_head', 'immensive_preload_portfolio_fonts', 1 );
 
-/** Supply a useful description when the editable Portfolio page has no excerpt. */
-function immensive_portfolio_meta_description() {
-	if ( ! is_page_template( 'template-portfolio.php' ) ) {
+/** Describe public content using its editor excerpt or the template's default. */
+function immensive_meta_description() {
+	if ( ! is_singular() ) {
 		return;
 	}
-	$immensive_description = has_excerpt()
-		? get_the_excerpt()
-		: __( 'Scopri i progetti Immensive: simulatori VR e soluzioni digitali immersive per imprese, cultura e sanità.', 'immensive' );
-	echo '<meta name="description" content="' . esc_attr( wp_strip_all_tags( $immensive_description ) ) . '">' . "\n";
+
+	$immensive_description = has_excerpt() ? wp_strip_all_tags( get_the_excerpt(), true ) : '';
+	if ( '' === $immensive_description && is_page() ) {
+		$immensive_descriptions = array(
+			'template-home.php'              => __( 'Immensive sviluppa simulatori VR per la formazione professionale e progetta soluzioni digitali immersive su misura.', 'immensive' ),
+			'template-prodotti.php'          => __( 'Scopri i simulatori VR Immensive per addestrare operatori alla saldatura, alla guida di carrelli, alla movimentazione con gru e ad altre attività di lavoro.', 'immensive' ),
+			'template-altri-servizi.php'     => __( 'Immensive progetta esperienze immersive e soluzioni digitali su misura, dalla definizione del progetto alla sua realizzazione.', 'immensive' ),
+			'template-portfolio.php'         => __( 'Scopri i progetti Immensive: simulatori VR e soluzioni digitali immersive per imprese, cultura e sanità.', 'immensive' ),
+			'template-chi-siamo.php'        => __( 'Conosci il team Immensive e scopri come sviluppa simulatori e soluzioni digitali immersive.', 'immensive' ),
+			'template-contatti.php'         => __( 'Contatta Immensive per informazioni sui simulatori VR e le soluzioni digitali. Trova i recapiti, le sedi e il modulo di contatto.', 'immensive' ),
+			'template-piani.php'            => __( 'Esplora i piani e le opzioni di acquisto per i simulatori di formazione Immensive.', 'immensive' ),
+			'template-rivenditori.php'      => __( 'Scopri come diventare rivenditore autorizzato dei simulatori VR Immensive e contatta il team per parlarne.', 'immensive' ),
+			'template-crane-vr.php'         => __( 'Crane VR è il simulatore Immensive per l’addestramento degli operatori di gru a torre, carroponte e gru a cavalletto.', 'immensive' ),
+			'template-electro-vr.php'       => __( 'Electro VR è il simulatore Immensive per la formazione in realtà virtuale sulle attività elettriche.', 'immensive' ),
+			'template-firefighter-vr.php'   => __( 'Firefighter VR è il simulatore Immensive per esercitarsi nella gestione degli incendi in realtà virtuale.', 'immensive' ),
+			'template-forklift-vr.php'      => __( 'Forklift VR è il simulatore Immensive per l’addestramento degli operatori di carrelli elevatori.', 'immensive' ),
+			'template-weld-vr.php'          => __( 'Weld VR è il simulatore Immensive per esercitarsi nella saldatura in realtà virtuale.', 'immensive' ),
+			'template-academy.php'          => __( 'Scopri Immensive Academy e le risorse dedicate alla formazione con i simulatori in realtà virtuale.', 'immensive' ),
+			'template-ricerca-sviluppo.php' => __( 'Esplora le attività di ricerca e sviluppo di Immensive e le applicazioni delle tecnologie immersive.', 'immensive' ),
+			'template-soluzioni-culturali.php' => __( 'Scopri come Immensive usa le tecnologie immersive per raccontare e valorizzare il patrimonio culturale.', 'immensive' ),
+			'template-blog.php'             => __( 'Leggi le novità e gli approfondimenti di Immensive sulle tecnologie immersive, i progetti e la formazione.', 'immensive' ),
+		);
+		$immensive_template    = is_front_page() ? 'template-home.php' : get_page_template_slug();
+		$immensive_description = $immensive_descriptions[ $immensive_template ] ?? '';
+	}
+
+	if ( '' !== $immensive_description ) {
+		echo '<meta name="description" content="' . esc_attr( $immensive_description ) . '">' . "\n";
+	}
 }
-add_action( 'wp_head', 'immensive_portfolio_meta_description', 2 );
+add_action( 'wp_head', 'immensive_meta_description', 2 );
 
 /**
  * Sends a website form submission to the Immensive platform (app.immensive.it),

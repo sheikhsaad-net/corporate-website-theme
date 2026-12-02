@@ -54,6 +54,7 @@ if ( $immensive_pj_page ) {
 
 	<?php get_template_part( 'template-parts/site-header' ); ?>
 
+	<main id="contenuto">
 	<?php
 	while ( have_posts() ) :
 		the_post();
@@ -119,7 +120,19 @@ if ( $immensive_pj_page ) {
 				<div class="ih-container">
 					<div class="ih-pj__content">
 						<?php
-						echo apply_filters( 'the_content', $immensive_pj_raw ); // phpcs:ignore WordPress.Security.EscapeOutput
+						$immensive_pj_content = apply_filters( 'the_content', $immensive_pj_raw );
+						// Editor images without attachment dimensions can bypass core's lazy loading.
+						// Keep the full-width featured image outside this pass.
+						if ( class_exists( 'WP_HTML_Tag_Processor' ) ) {
+							$immensive_pj_images = new WP_HTML_Tag_Processor( $immensive_pj_content );
+							while ( $immensive_pj_images->next_tag( 'IMG' ) ) {
+								if ( null === $immensive_pj_images->get_attribute( 'loading' ) && 'high' !== $immensive_pj_images->get_attribute( 'fetchpriority' ) ) {
+									$immensive_pj_images->set_attribute( 'loading', 'lazy' );
+								}
+							}
+							$immensive_pj_content = $immensive_pj_images->get_updated_html();
+						}
+						echo $immensive_pj_content; // phpcs:ignore WordPress.Security.EscapeOutput
 
 						wp_link_pages(
 							array(
@@ -170,9 +183,11 @@ if ( $immensive_pj_page ) {
 	endwhile;
 	?>
 
+	</main>
+
 	<?php get_template_part( 'template-parts/site-footer' ); ?>
 
-	<div class="ih-lightbox" id="ih-lightbox" aria-hidden="true">
+	<div class="ih-lightbox" id="ih-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Galleria del progetto', 'immensive' ); ?>" data-image-label="<?php esc_attr_e( 'Ingrandisci immagine', 'immensive' ); ?>">
 		<div class="ih-lightbox__overlay" data-lightbox-close></div>
 		<button type="button" class="ih-lightbox__close" data-lightbox-close aria-label="<?php esc_attr_e( 'Chiudi', 'immensive' ); ?>">
 			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -186,18 +201,18 @@ if ( $immensive_pj_page ) {
 		<figure class="ih-lightbox__figure">
 			<img class="ih-lightbox__img" alt="">
 			<figcaption class="ih-lightbox__caption" hidden></figcaption>
-			<span class="ih-lightbox__counter"></span>
+			<span class="ih-lightbox__counter" aria-live="polite"></span>
 		</figure>
 	</div>
 
-	<div class="ih-video-modal" id="ih-video-modal" aria-hidden="true">
+	<div class="ih-video-modal" id="ih-video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Video del progetto', 'immensive' ); ?>">
 		<div class="ih-video-modal__overlay" data-video-modal-close></div>
 		<button type="button" class="ih-video-modal__close" data-video-modal-close aria-label="<?php esc_attr_e( 'Chiudi', 'immensive' ); ?>">
 			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
 		</button>
 		<div class="ih-video-modal__box">
 			<video controls playsinline></video>
-			<iframe hidden title="<?php esc_attr_e( 'Video', 'immensive' ); ?>" src="" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+			<iframe hidden title="<?php esc_attr_e( 'Video', 'immensive' ); ?>" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
 		</div>
 	</div>
 

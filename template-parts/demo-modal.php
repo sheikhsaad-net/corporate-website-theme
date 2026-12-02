@@ -33,7 +33,7 @@ $immensive_demo_service = isset( $args['variant'] ) && 'service' === $args['vari
 			?>
 		</p>
 
-		<form class="ih-cont-form ih-modal__form" id="ih-demo-form" novalidate>
+		<form class="ih-cont-form ih-modal__form" id="ih-demo-form" method="post">
 			<?php wp_nonce_field( 'immensive_demo_form', 'df-nonce', false ); ?>
 			<input type="hidden" name="prodotto" value="<?php echo esc_attr( $immensive_demo_product ); ?>">
 

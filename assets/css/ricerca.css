@@ -1430,3 +1430,6 @@
 .svz .funding-open{margin-top:18px}
 }
 .svz .funding-body .funding-logos__caption{font:500 12px/1.6 Montserrat,sans-serif;color:#e8eadf;margin:10px 0 0}
+
+/* Final audit: research-card detail labels (Periodo, Ruolo di Immensive...) stay readable on phones/tablets. */
+@media(max-width:900px){.svz .funding-body dt,.svz .funding-body .project-meta dt{font-size:11px}}

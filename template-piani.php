@@ -70,6 +70,7 @@ get_header();
 
 	<?php get_template_part( 'template-parts/site-header' ); ?>
 
+	<main id="contenuto">
 	<section class="ih-psol ih-psol--hero" id="ih-hero">
 		<div class="ih-container" id="ih-piani">
 			<p class="ih-psol__eyebrow"><?php esc_html_e( 'Scegli come comprare i simulatori Immensive', 'immensive' ); ?></p>
@@ -80,7 +81,7 @@ get_header();
 					<?php esc_html_e( 'Acquisto', 'immensive' ); ?>
 					<span class="ih-psol__price">
 						<span class="ih-psol__price-label"><?php esc_html_e( 'A partire da', 'immensive' ); ?></span>
-						<span class="ih-psol__price-value">&euro;40,00<span class="ih-psol__price-unit">/mo</span></span>
+						<span class="ih-psol__price-value">&euro;99,00<span class="ih-psol__price-unit">/mese</span></span>
 					</span>
 				</span>
 			</h1>
@@ -185,107 +186,6 @@ get_header();
 		</div>
 	</section>
 
-	<section class="ih-tco" id="ih-tco">
-		<div class="ih-tco__sticky">
-			<div class="ih-tco__head">
-				<p class="ih-tco__eyebrow"><?php esc_html_e( 'Calcolatore TCO', 'immensive' ); ?></p>
-				<h2 class="ih-tco__heading"><?php esc_html_e( 'Calcola il tuo risparmio.', 'immensive' ); ?></h2>
-				<p class="ih-tco__sub"><?php esc_html_e( "Rispondi a poche domande e ricevi un report personalizzato con hardware consigliato, piano licenza suggerito e stima del ritorno sull'investimento.", 'immensive' ); ?></p>
-			</div>
-		</div>
-
-		<div class="ih-container ih-tco__body">
-			<form class="ih-tco__card ih-reveal" id="ih-tco-form">
-				<h3 class="ih-tco__card-title"><?php esc_html_e( 'I Tuoi Dati', 'immensive' ); ?></h3>
-
-				<div class="ih-tco__field">
-					<label class="ih-tco__label"><?php esc_html_e( 'Sei un istituto scolastico o un centro di formazione?', 'immensive' ); ?></label>
-					<div class="ih-tco__toggle" role="radiogroup">
-						<button type="button" class="ih-tco__toggle-opt is-active" data-value="istituto" role="radio" aria-checked="true"><?php esc_html_e( 'Istituto Scolastico', 'immensive' ); ?></button>
-						<button type="button" class="ih-tco__toggle-opt" data-value="centro" role="radio" aria-checked="false"><?php esc_html_e( 'Centro di Formazione', 'immensive' ); ?></button>
-					</div>
-					<input type="hidden" name="tipo_struttura" id="tco-tipo-struttura" value="istituto">
-				</div>
-
-				<div class="ih-tco__row ih-tco__row--two" id="tco-row-centro">
-					<div class="ih-tco__field">
-						<label class="ih-tco__label" for="tco-mesi"><?php esc_html_e( "Per quanti mesi all'anno eroghi corsi?", 'immensive' ); ?></label>
-						<input class="ih-tco__input" type="number" id="tco-mesi" name="mesi" min="1" max="12" inputmode="numeric">
-					</div>
-					<div class="ih-tco__field">
-						<label class="ih-tco__label" for="tco-costo"><?php esc_html_e( 'Quanto costa un corso?', 'immensive' ); ?></label>
-						<input class="ih-tco__input" type="number" id="tco-costo" name="costo_corso" min="0" inputmode="numeric">
-					</div>
-				</div>
-
-				<div class="ih-tco__field" id="tco-row-istituto" hidden>
-					<label class="ih-tco__label"><?php esc_html_e( 'Possiedi già un laboratorio?', 'immensive' ); ?></label>
-					<div class="ih-tco__toggle" role="radiogroup">
-						<button type="button" class="ih-tco__toggle-opt is-active" data-value="si" role="radio" aria-checked="true"><?php esc_html_e( 'Sì', 'immensive' ); ?></button>
-						<button type="button" class="ih-tco__toggle-opt" data-value="no" role="radio" aria-checked="false"><?php esc_html_e( 'No', 'immensive' ); ?></button>
-					</div>
-					<input type="hidden" name="ha_laboratorio" id="tco-ha-laboratorio" value="si">
-				</div>
-
-				<div class="ih-tco__row ih-tco__row--three">
-					<div class="ih-tco__field">
-						<label class="ih-tco__label" for="tco-media"><?php esc_html_e( 'Qual è la media di corsisti per corso?', 'immensive' ); ?></label>
-						<input class="ih-tco__input" type="number" id="tco-media" name="media_corsisti" min="0" inputmode="numeric">
-					</div>
-					<div class="ih-tco__field">
-						<label class="ih-tco__label" for="tco-prodotto"><?php esc_html_e( 'A quale prodotto sei interessato?', 'immensive' ); ?></label>
-						<div class="ih-tco__select-wrap">
-							<select class="ih-tco__input ih-tco__select" id="tco-prodotto" name="prodotto">
-								<option value="" disabled selected><?php esc_html_e( 'Seleziona un prodotto', 'immensive' ); ?></option>
-								<option value="saldatura"><?php esc_html_e( 'Simulatore VR Saldatura', 'immensive' ); ?></option>
-								<option value="carrello-elevatore"><?php esc_html_e( 'Simulatore VR Carrello Elevatore', 'immensive' ); ?></option>
-								<option value="antincendio"><?php esc_html_e( 'Simulatore VR Antincendio', 'immensive' ); ?></option>
-								<option value="elettrico"><?php esc_html_e( 'Simulatore VR Impianti Elettrici', 'immensive' ); ?></option>
-							</select>
-						</div>
-					</div>
-					<div class="ih-tco__field">
-						<label class="ih-tco__label" for="tco-hardware"><?php esc_html_e( "Hai già l'hardware compatibile con il sistema?", 'immensive' ); ?></label>
-						<div class="ih-tco__select-wrap">
-							<select class="ih-tco__input ih-tco__select" id="tco-hardware" name="hardware">
-								<option value="" disabled selected><?php esc_html_e( 'Seleziona tra quelli compatibili', 'immensive' ); ?></option>
-								<option value="si-completo"><?php esc_html_e( 'Sì, ho già visori e PC compatibili', 'immensive' ); ?></option>
-								<option value="si-parziale"><?php esc_html_e( 'Ho solo alcuni componenti', 'immensive' ); ?></option>
-								<option value="no"><?php esc_html_e( 'No, devo acquistare tutto', 'immensive' ); ?></option>
-							</select>
-						</div>
-					</div>
-				</div>
-
-				<div class="ih-tco__row ih-tco__row--three">
-					<div class="ih-tco__field">
-						<label class="ih-tco__label" for="tco-nome"><?php esc_html_e( 'Nome', 'immensive' ); ?></label>
-						<input class="ih-tco__input" type="text" id="tco-nome" name="nome" placeholder="<?php esc_attr_e( 'Nome', 'immensive' ); ?>" required>
-					</div>
-					<div class="ih-tco__field">
-						<label class="ih-tco__label" for="tco-cognome"><?php esc_html_e( 'Cognome', 'immensive' ); ?></label>
-						<input class="ih-tco__input" type="text" id="tco-cognome" name="cognome" placeholder="<?php esc_attr_e( 'Cognome', 'immensive' ); ?>" required>
-					</div>
-					<div class="ih-tco__field">
-						<label class="ih-tco__label" for="tco-telefono"><?php esc_html_e( 'Telefono', 'immensive' ); ?></label>
-						<input class="ih-tco__input" type="tel" id="tco-telefono" name="telefono" placeholder="<?php esc_attr_e( 'Telefono', 'immensive' ); ?>" required>
-					</div>
-				</div>
-
-				<div class="ih-tco__field ih-tco__field--email">
-					<label class="ih-tco__label ih-tco__label--body" for="tco-email"><?php esc_html_e( 'Inserisci la tua mail per ricevere gratuitamente il report personalizzato della tua configurazione ideale.', 'immensive' ); ?></label>
-					<input class="ih-tco__input" type="email" id="tco-email" name="email" placeholder="<?php esc_attr_e( 'E-mail', 'immensive' ); ?>" required>
-				</div>
-
-				<div class="ih-tco__actions">
-					<button type="button" class="ih-btn ih-btn--ghost-dark ih-tco__refresh"><?php esc_html_e( 'Aggiorna Risultati', 'immensive' ); ?></button>
-					<button type="submit" class="ih-btn ih-btn--solid ih-tco__submit"><?php esc_html_e( 'Genera il mio Report', 'immensive' ); ?></button>
-				</div>
-				<p class="ih-tco__status" id="ih-tco-status" role="status" hidden style="margin-top:14px;font-size:.95rem;"></p>
-			</form>
-		</div>
-	</section>
-
 	<section class="ih-faq" id="ih-faq">
 		<div class="ih-container ih-faq__grid">
 			<h2 class="ih-faq__heading ih-reveal">TUTTO QUELLO<br>CHE TI SERVE<br>SAPERE</h2>
@@ -337,6 +237,10 @@ get_header();
 
 	<?php get_template_part( 'template-parts/contact-cta' ); ?>
 
+	</main>
+
+	<?php get_template_part( 'template-parts/site-footer' ); ?>
+
 	<?php
 	get_template_part(
 		'template-parts/booking-modal',
@@ -358,8 +262,6 @@ get_header();
 		)
 	);
 	?>
-
-	<?php get_template_part( 'template-parts/site-footer' ); ?>
 
 </div>
 

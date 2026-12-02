@@ -11,6 +11,12 @@ get_header();
 ?>
 
 <main id="primary" class="site-main">
+	<?php if ( is_search() ) : ?>
+		<h1 class="entry-title"><?php printf( esc_html__( 'Risultati per: %s', 'immensive' ), get_search_query() ); ?></h1>
+	<?php elseif ( is_archive() ) : ?>
+		<?php the_archive_title( '<h1 class="entry-title">', '</h1>' ); ?>
+	<?php endif; ?>
+
 	<?php if ( have_posts() ) : ?>
 
 		<?php

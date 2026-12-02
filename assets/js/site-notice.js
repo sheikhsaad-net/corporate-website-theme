@@ -28,17 +28,22 @@
 	function read() {
 		var raw = null;
 		try { raw = window.localStorage.getItem(KEY); } catch (e) { /* storage blocked */ }
-		if (!raw) {
-			var m = document.cookie.match(new RegExp('(?:^|; )' + KEY + '=([^;]*)'));
-			raw = m ? decodeURIComponent(m[1]) : null;
+		try {
+			if (!raw) {
+				var m = document.cookie.match(new RegExp('(?:^|; )' + KEY + '=([^;]*)'));
+				raw = m ? decodeURIComponent(m[1]) : null;
+			}
+			return raw ? JSON.parse(raw) : null;
+		} catch (e) {
+			return null;
 		}
-		try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
 	}
 
 	function write(choice) {
 		var json = JSON.stringify(choice);
 		try { window.localStorage.setItem(KEY, json); } catch (e) { /* storage blocked */ }
-		document.cookie = KEY + '=' + encodeURIComponent(json) + '; max-age=' + (60 * 60 * 24 * 182) + '; path=/; SameSite=Lax';
+		var secure = window.location.protocol === 'https:' ? '; Secure' : '';
+		document.cookie = KEY + '=' + encodeURIComponent(json) + '; max-age=' + (60 * 60 * 24 * 182) + '; path=/; SameSite=Lax' + secure;
 	}
 
 	function state(all) {

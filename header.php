@@ -25,9 +25,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 				the_custom_logo();
 			} else {
 				?>
-				<h1 class="site-title">
+				<p class="site-title">
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
-				</h1>
+				</p>
 				<?php
 				$immensive_description = get_bloginfo( 'description', 'display' );
 				if ( $immensive_description ) {

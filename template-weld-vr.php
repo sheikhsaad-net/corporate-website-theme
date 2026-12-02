@@ -20,6 +20,7 @@ get_header();
 
 	<?php get_template_part( 'template-parts/site-header' ); ?>
 
+	<main id="contenuto">
 	<section class="ih-pprod-hero" id="ih-hero" style="background-image: url( '<?php echo esc_url( $immensive_img . 'hero-weld-vr.webp' ); ?>' );">
 		<div class="ih-pprod-hero__scrim" aria-hidden="true"></div>
 		<div class="ih-pprod-hero__inner">
@@ -82,10 +83,10 @@ get_header();
 
 		<div class="ih-container ih-pfunziona__media-wrap">
 			<div class="ih-pfunziona__media ih-reveal">
-				<img src="<?php echo esc_url( $immensive_img . 'hero-weld-vr.webp' ); ?>" alt="Weld VR Simulator — guarda il video dimostrativo" loading="lazy" width="1080" height="608">
+				<img src="<?php echo esc_url( $immensive_img . 'weld-vr-video-poster.webp' ); ?>" alt="Weld VR Simulator — guarda il video dimostrativo" loading="lazy" width="1672" height="941">
 				<button type="button" class="ih-pfunziona__video" data-video-src="https://youtu.be/Prhx4C9FEuY" aria-label="<?php esc_attr_e( 'Riproduci il video Weld VR', 'immensive' ); ?>"><span class="ih-pfunziona__play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6v12l9-6z" fill="currentColor"/></svg></span></button>
 			</div>
-			<?php get_template_part( 'template-parts/product-brochure', null, array( 'download' => 'https://www.immensive.it/brochure/weldvr/brochure_weld.pdf', 'browse' => 'https://www.immensive.it/brochure/weldvr/#page/1' ) ); ?>
+			<?php get_template_part( 'template-parts/product-brochure', null, array( 'product' => 'weld' ) ); ?>
 		</div>
 	</section>
 
@@ -567,7 +568,7 @@ get_header();
 					<?php esc_html_e( 'Acquisto', 'immensive' ); ?>
 					<span class="ih-psol__price">
 						<span class="ih-psol__price-label"><?php esc_html_e( 'A partire da', 'immensive' ); ?></span>
-						<span class="ih-psol__price-value">&euro;40,00<span class="ih-psol__price-unit">/mo</span></span>
+						<span class="ih-psol__price-value">&euro;129,00<span class="ih-psol__price-unit">/mese</span></span>
 					</span>
 				</span>
 			</h2>
@@ -697,8 +698,8 @@ get_header();
 			</div>
 
 			<div class="ih-pbenefici__actions">
-				<a class="ih-btn ih-btn--cyan ih-pbenefici__btn" href="https://www.immensive.it/brochure/weldvr/brochure_weld.pdf" target="_blank" rel="noopener"><?php esc_html_e( 'Scarica la Brochure', 'immensive' ); ?></a>
-				<a class="ih-btn ih-btn--ghost-dark ih-pbenefici__btn" href="https://www.immensive.it/brochure/weldvr/#page/1" target="_blank" rel="noopener"><?php esc_html_e( 'Sfoglia la Brochure', 'immensive' ); ?></a>
+				<a class="ih-btn ih-btn--cyan ih-pbenefici__btn" href="<?php echo esc_url( content_url( '/uploads/brochure/weld/brochure_weld.pdf' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Scarica la Brochure', 'immensive' ); ?></a>
+				<a class="ih-btn ih-btn--ghost-dark ih-pbenefici__btn" href="<?php echo esc_url( content_url( '/uploads/brochure/index.html?product=weld' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Sfoglia la Brochure', 'immensive' ); ?></a>
 			</div>
 		</div>
 	</section>
@@ -780,9 +781,10 @@ get_header();
 		</div>
 	</section>
 
-	<?php get_template_part( 'template-parts/site-footer' ); ?>
-
 	</div><!-- .ih-flow -->
+	</main>
+
+	<?php get_template_part( 'template-parts/site-footer' ); ?>
 
 	<?php get_template_part( 'template-parts/demo-modal', null, array( 'product' => 'Weld VR Simulator' ) ); ?>
 	<div class="ih-video-modal" id="ih-video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Video Weld VR', 'immensive' ); ?>">

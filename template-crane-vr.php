@@ -32,6 +32,7 @@ get_header();
 
 	<?php get_template_part( 'template-parts/site-header' ); ?>
 
+	<main id="contenuto">
 	<section class="ih-pprod-hero" id="ih-hero" style="background-image: url( '<?php echo esc_url( $immensive_img . 'hero-crane-vr.webp' ); ?>' );">
 		<div class="ih-pprod-hero__scrim" aria-hidden="true"></div>
 		<div class="ih-pprod-hero__inner">
@@ -76,44 +77,7 @@ get_header();
 	</section>
 
 	<?php /* Moduli di addestramento: one card per crane type (sold singly or in bundles). Styles: homepage.css (.ih-crane-contexts). */ ?>
-	<section class="ih-crane-contexts" id="ih-tre-gru" aria-labelledby="cx-title"><div class="cx-wrap"><header class="cx-intro"><span class="cx-eyebrow">Moduli di addestramento</span><h2 id="cx-title">Scegli i moduli.<br><span>Crea la tua soluzione.</span></h2><p>Ogni tipologia di gru è un modulo acquistabile singolarmente o in pacchetti. Scegli i moduli adatti ai tuoi operatori e ai contesti in cui lavori: cantiere, capannone o porto.</p></header><div class="cx-grid"><article class="cx-card"><div class="cx-top"><span class="cx-number" aria-hidden="true">01</span><span class="cx-sector">Cantiere</span></div><svg xmlns="http://www.w3.org/2000/svg" class="cx-scene" viewBox="0 0 320 205" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-<path d="M25 189h270" opacity=".16"/>
-<path d="M91 73h20v108H91z" fill="currentColor" fill-opacity=".045"/>
-<path d="M91 81h20M91 106h20M91 131h20M91 156h20M91 181h20m-20-100 20 25-20 25 20 25-20 25m20-100-20 25 20 25-20 25 20 25" stroke-width="1" opacity=".85"/>
-<path d="M98 79v99m6-99v99m-6-90h6m-6 10h6m-6 10h6m-6 10h6m-6 10h6m-6 10h6m-6 10h6m-6 10h6m-6 10h6" stroke-width=".65" opacity=".4"/>
-<path d="m91 181-12 7h44l-12-7M87 188v2m28-2v2" fill="currentColor" fill-opacity=".12"/>
-<path d="M29 56h259v14H29z" fill="currentColor" fill-opacity=".05"/>
-<path d="m30 69 13-13 13 13 13-13 13 13 13-13 13 13 13-13 13 13 13-13 13 13 13-13 13 13 13-13 13 13 13-13 13 13 13-13 13 13 11-13" stroke-width="1"/>
-<path d="M38 54v-7h243v7M48 47v7m21-7v7m21-7v7m21-7v7m21-7v7m21-7v7m21-7v7m21-7v7m21-7v7m21-7v7m21-7v7m21-7v7" stroke-width=".75" opacity=".6"/>
-<path d="m90 56 11-34 12 34M101 23 43 55m58-32 161 32M97 23h8m-4 0v31m-6-17h13" stroke-width="1.2"/>
-<path d="M30 71h33v18H30z" fill="currentColor" fill-opacity=".13"/><path d="M38 74v12m8-12v12m8-12v12" stroke-width=".85" opacity=".7"/>
-<path d="M73 54V43h15v11m-11-11v-5h7v5" fill="currentColor" fill-opacity=".1"/>
-<path d="M113 76h25l8 10v16h-33z" fill="currentColor" fill-opacity=".08"/><path d="M118 81h16l6 7v8h-22zM126 81v15M112 105h36m-28-3v3m19-3v3M90 73h23m-17 0v3m10-3v3" stroke-width="1"/>
-<path d="M225 71h25v6h-25z" fill="currentColor" fill-opacity=".14"/><circle cx="230" cy="74" r="2" stroke-width=".9"/><circle cx="245" cy="74" r="2" stroke-width=".9"/>
-<path d="M231 78v43m13-43v43m-13 0h13v13h-13z" fill="currentColor" fill-opacity=".1"/><path d="M234 124v7m4-7v7m3-7v7M238 135v4c-6 0-7 7-2 9 5 2 9-1 9-5" stroke-width="1.1"/>
-<path d="m238 149-26 17m26-17 26 17M208 166h60v17h-60z" fill="currentColor" fill-opacity=".06"/><path d="M220 166v17m36-17v17M209 180h58" stroke-width=".9" opacity=".65"/>
-</g></svg><h3>Gru a torre</h3><p class="cx-audience">Operatori di gru a torre</p><p class="cx-copy">Il modulo dedicato alla movimentazione dei carichi con gru a torre, per la formazione degli operatori in cantiere.</p><p class="cx-module-label"><svg class="ih-pdota__card-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Disponibile come modulo</p></article><article class="cx-card"><div class="cx-top"><span class="cx-number" aria-hidden="true">02</span><span class="cx-sector">Capannone</span></div><svg xmlns="http://www.w3.org/2000/svg" class="cx-scene" viewBox="0 0 320 205" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-<g opacity=".28" stroke-width="1"><path d="M29 184V53h15v131m232 0V53h15v131M24 188h26m220 0h26M29 109h15m-15 26h15m-15 26h15m232-52h15m-15 26h15m-15 26h15M36 101v78m-4-71h8m-8 8h8m-8 8h8m-8 8h8m-8 8h8m-8 8h8m-8 8h8m-8 8h8m-8 8h8"/></g>
-<path d="M23 78h31v9H23zm243 0h31v9h-31z" fill="currentColor" fill-opacity=".12"/>
-<path d="M42 69h236v24H42z" fill="currentColor" fill-opacity=".055"/><path d="M43 73h234M43 89h234M55 74v14m25-14v14m25-14v14m25-14v14m25-14v14m25-14v14m25-14v14m25-14v14m25-14v14" stroke-width=".9" opacity=".7"/>
-<path d="M49 67V56h222v11M58 56v11m17-11v11m17-11v11m17-11v11m17-11v11m17-11v11m17-11v11m17-11v11m17-11v11m17-11v11m17-11v11m17-11v11m17-11v11" stroke-width=".85" opacity=".75"/>
-<path d="M131 59h58v10h-58z" fill="currentColor" fill-opacity=".13"/><circle cx="139" cy="65" r="2.5" stroke-width="1"/><circle cx="181" cy="65" r="2.5" stroke-width="1"/>
-<path d="M146 59V48h28v11M143 51h34v6h-34zM150 49v9m5-9v9m5-9v9m5-9v9m5-9v9" stroke-width="1" fill="currentColor" fill-opacity=".06"/>
-<path d="M148 94v36m24-36v36m-24 0h24v13h-24z" fill="currentColor" fill-opacity=".08"/><path d="M153 133v7m5-7v7m5-7v7m5-7v7M160 144v4c-6 0-7 7-2 9 5 2 10-1 9-5" stroke-width="1.05"/>
-<path d="m161 158-27 16m27-16 27 16M126 174h70v14h-70z" fill="currentColor" fill-opacity=".065"/><path d="M137 174v14m48-14v14M127 185h68M133 173v-2m56 2v-2" stroke-width=".95"/>
-</g></svg><h3>Carroponte</h3><p class="cx-audience">Operatori di carroponte</p><p class="cx-copy">Il modulo per esercitarsi con il carroponte nella movimentazione dei carichi all’interno di un capannone.</p><p class="cx-module-label"><svg class="ih-pdota__card-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Disponibile come modulo</p></article><article class="cx-card"><div class="cx-top"><span class="cx-number" aria-hidden="true">03</span><span class="cx-sector">Porto</span></div><svg xmlns="http://www.w3.org/2000/svg" class="cx-scene" viewBox="0 0 320 205" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-<path d="M23 193h274" opacity=".16"/>
-<path d="M57 49h206v25H57z" fill="currentColor" fill-opacity=".055"/><path d="M58 54h204M58 69h204M69 55v13m24-13v13m24-13v13m24-13v13m24-13v13m24-13v13m24-13v13m24-13v13m18-13v13" stroke-width=".9" opacity=".65"/>
-<path d="M64 46V35h192v11M72 35v11m16-11v11m16-11v11m16-11v11m16-11v11m16-11v11m16-11v11m16-11v11m16-11v11m16-11v11m16-11v11m16-11v11" stroke-width=".85" opacity=".7"/>
-<path d="M75 74 43 175h20L96 74m128 0 33 101h20L245 74" fill="currentColor" fill-opacity=".045"/>
-<path d="m69 94 17 11-26 18 17 11-27 19 17 10m162-69 24 11-17 18 24 11-17 19 24 10" stroke-width="1" opacity=".8"/>
-<path d="M34 175h39v9H34zm213 0h39v9h-39z" fill="currentColor" fill-opacity=".12"/><circle cx="42" cy="189" r="4.2"/><circle cx="54" cy="189" r="4.2"/><circle cx="66" cy="189" r="4.2"/><circle cx="254" cy="189" r="4.2"/><circle cx="266" cy="189" r="4.2"/><circle cx="278" cy="189" r="4.2"/>
-<path d="M139 41h42v8h-42zM147 41V30h26v11" fill="currentColor" fill-opacity=".11"/><path d="M151 32v7m5-7v7m5-7v7m5-7v7m4-7v7" stroke-width=".85"/>
-<path d="M144 75v48m10-48v48m12-48v48m10-48v48" stroke-width="1.05"/>
-<path d="M105 123h110v9H105z" fill="currentColor" fill-opacity=".09"/><path d="M111 132v8m98-8v8M109 128h102" stroke-width="1"/>
-<path d="M108 140h104v38H108z" fill="currentColor" fill-opacity=".07"/><path d="M109 144h102m-102 30h102M117 147v24m9-24v24m9-24v24m9-24v24m9-24v24m9-24v24m9-24v24m9-24v24m9-24v24m9-24v24m9-24v24" stroke-width=".85" opacity=".8"/>
-<path d="M222 78h19l6 8v18h-25z" fill="currentColor" fill-opacity=".085"/><path d="M227 83h10l5 6v9h-15zM250 108v53m5-53v53m-5-47h5m-5 7h5m-5 7h5m-5 7h5m-5 7h5m-5 7h5m-5 7h5" stroke-width=".85"/>
-</g></svg><h3>Gru a cavalletto</h3><p class="cx-audience">Operatori in ambito portuale</p><p class="cx-copy">Il modulo dedicato alla gru a cavalletto, per esercitarsi nella movimentazione dei carichi in uno scenario portuale.</p><p class="cx-module-label"><svg class="ih-pdota__card-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Disponibile come modulo</p></article></div><div class="cx-bottom"><p><strong>Una configurazione su misura. Una gamma che può crescere.</strong>Acquista un singolo modulo o combina più moduli in un pacchetto. In futuro la gamma potrà ampliarsi con altre attrezzature e nuovi contesti di addestramento.</p><button type="button" class="ih-btn ih-btn--outline" data-demo-modal-open><?php esc_html_e( 'Richiedi una Demo', 'immensive' ); ?></button></div></div></section>
+	<section class="ih-crane-contexts" id="ih-tre-gru" aria-labelledby="cx-title"><div class="cx-wrap"><header class="cx-intro"><span class="cx-eyebrow">Moduli di addestramento</span><h2 id="cx-title">Scegli i moduli.<br><span>Crea la tua soluzione.</span></h2><p>Ogni tipologia di gru è un modulo acquistabile singolarmente o in pacchetti. Scegli i moduli adatti ai tuoi operatori e ai contesti in cui lavori: cantiere, capannone o porto.</p></header><div class="cx-grid"><article class="cx-card"><div class="cx-top"><span class="cx-number" aria-hidden="true">01</span><span class="cx-sector">Cantiere</span></div><div class="cx-photo"><img src="<?php echo esc_url( $immensive_img . 'crane-vr-modulo-cantiere.webp' ); ?>" width="1672" height="941" alt="Gru a torre in cantiere con un carico di legname sospeso" loading="lazy" decoding="async"></div><h3>Gru a torre</h3><p class="cx-audience">Operatori di gru a torre</p><p class="cx-copy">Il modulo dedicato alla movimentazione dei carichi con gru a torre, per la formazione degli operatori in cantiere.</p><p class="cx-module-label"><svg class="ih-pdota__card-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Disponibile come modulo</p></article><article class="cx-card"><div class="cx-top"><span class="cx-number" aria-hidden="true">02</span><span class="cx-sector">Capannone</span></div><div class="cx-photo"><img src="<?php echo esc_url( $immensive_img . 'crane-vr-modulo-capannone.webp' ); ?>" width="1680" height="945" alt="Carroponte in capannone industriale con una bobina sospesa" loading="lazy" decoding="async"></div><h3>Carroponte</h3><p class="cx-audience">Operatori di carroponte</p><p class="cx-copy">Il modulo per esercitarsi con il carroponte nella movimentazione dei carichi all’interno di un capannone.</p><p class="cx-module-label"><svg class="ih-pdota__card-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Disponibile come modulo</p></article><article class="cx-card"><div class="cx-top"><span class="cx-number" aria-hidden="true">03</span><span class="cx-sector">Porto</span></div><div class="cx-photo"><img src="<?php echo esc_url( $immensive_img . 'crane-vr-modulo-porto.webp' ); ?>" width="1672" height="941" alt="Gru a cavalletto in area portuale con un carico sospeso" loading="lazy" decoding="async"></div><h3>Gru a cavalletto</h3><p class="cx-audience">Operatori in ambito portuale</p><p class="cx-copy">Il modulo dedicato alla gru a cavalletto, per esercitarsi nella movimentazione dei carichi in uno scenario portuale.</p><p class="cx-module-label"><svg class="ih-pdota__card-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Disponibile come modulo</p></article></div><div class="cx-bottom"><p><strong>Una configurazione su misura. Una gamma che può crescere.</strong>Acquista un singolo modulo o combina più moduli in un pacchetto. In futuro la gamma potrà ampliarsi con altre attrezzature e nuovi contesti di addestramento.</p><button type="button" class="ih-btn ih-btn--outline" data-demo-modal-open><?php esc_html_e( 'Richiedi una Demo', 'immensive' ); ?></button></div></div></section>
 	<script>document.querySelectorAll('.ih-crane-contexts .cx-card').forEach(function(card){card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px');});});</script>
 
 	<section class="ih-pteach ih-pteach--flow" style="--pc: #f89520; background-image: linear-gradient(160deg, #f89520 0%, #e07f0c 60%, #c96d06 100%);">
@@ -134,10 +98,10 @@ get_header();
 
 		<div class="ih-container ih-pfunziona__media-wrap">
 			<div class="ih-pfunziona__media ih-reveal">
-				<img src="<?php echo esc_url( $immensive_img . 'crane-vr-video-thumbnail.webp' ); ?>" alt="Crane VR Simulator — guarda il video dimostrativo" loading="lazy" width="1672" height="941">
+				<img src="<?php echo esc_url( $immensive_img . 'crane-vr-video-poster.webp' ); ?>" alt="Crane VR Simulator — guarda il video dimostrativo" loading="lazy" width="1672" height="941">
 				<button type="button" class="ih-pfunziona__video" data-video-src="https://www.youtube.com/watch?v=7PgOWLJFPS4" aria-label="<?php esc_attr_e( 'Riproduci il video Crane VR', 'immensive' ); ?>"><span class="ih-pfunziona__play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6v12l9-6z" fill="currentColor"/></svg></span></button>
 			</div>
-			<?php get_template_part( 'template-parts/product-brochure', null, array( 'download' => '', 'browse' => '' ) ); ?>
+			<?php get_template_part( 'template-parts/product-brochure', null, array( 'product' => 'crane' ) ); ?>
 		</div>
 	</section>
 
@@ -296,7 +260,7 @@ get_header();
 					<?php esc_html_e( 'Acquisto', 'immensive' ); ?>
 					<span class="ih-psol__price">
 						<span class="ih-psol__price-label"><?php esc_html_e( 'A partire da', 'immensive' ); ?></span>
-						<span class="ih-psol__price-value">&euro;40,00<span class="ih-psol__price-unit">/mo</span></span>
+						<span class="ih-psol__price-value">&euro;129,00<span class="ih-psol__price-unit">/mese</span></span>
 					</span>
 				</span>
 			</h2>
@@ -458,9 +422,10 @@ get_header();
 		</div>
 	</section>
 
-	<?php get_template_part( 'template-parts/site-footer' ); ?>
-
 	</div><!-- .ih-flow -->
+	</main>
+
+	<?php get_template_part( 'template-parts/site-footer' ); ?>
 
 	<?php get_template_part( 'template-parts/demo-modal', null, array( 'product' => 'Crane VR Simulator' ) ); ?>
 	<div class="ih-video-modal" id="ih-video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Video Crane VR', 'immensive' ); ?>">

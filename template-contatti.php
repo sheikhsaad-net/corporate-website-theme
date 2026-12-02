@@ -18,6 +18,7 @@ get_header();
 
 	<?php get_template_part( 'template-parts/site-header' ); ?>
 
+	<main id="contenuto">
 	<section class="ih-phero ih-phero--altri ih-phero--contatti">
 		<div class="ih-phero__bg" aria-hidden="true"></div>
 
@@ -74,19 +75,23 @@ get_header();
 				</div>
 
 				<div class="ih-cont__map">
-					<iframe
-						src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3011.846066937972!2d14.194813976568456!3d40.9848514208662!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x133b0475f88abd17%3A0x66a1109dd87f648f!2sImmensive!5e0!3m2!1sen!2sus!4v1784636454588!5m2!1sen!2sus"
-						title="<?php esc_attr_e( 'Mappa sede Immensive', 'immensive' ); ?>"
-						loading="lazy"
-						referrerpolicy="strict-origin-when-cross-origin"
-						allowfullscreen></iframe>
+					<a class="ih-cont__map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Immensive%2C%20Via%20Giuseppe%20Savoia%20191%2C%20Casaluce" data-map-load data-map-external-label="<?php esc_attr_e( 'Indicazioni su Google Maps', 'immensive' ); ?>">
+						<?php esc_html_e( 'Apri la mappa di Google Maps', 'immensive' ); ?>
+					</a>
+					<template data-map-embed>
+						<iframe
+							src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3011.846066937972!2d14.194813976568456!3d40.9848514208662!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x133b0475f88abd17%3A0x66a1109dd87f648f!2sImmensive!5e0!3m2!1sen!2sus!4v1784636454588!5m2!1sen!2sus"
+							title="<?php esc_attr_e( 'Mappa sede Immensive', 'immensive' ); ?>"
+							referrerpolicy="no-referrer"
+							allowfullscreen></iframe>
+					</template>
 				</div>
 			</div>
 
 			<div class="ih-cont__form-col ih-reveal">
 				<h2 class="ih-cont__heading">COMPILA IL FORM PER<br>CONTATTARCI</h2>
 
-				<form class="ih-cont-form" id="ih-cont-form" novalidate>
+				<form class="ih-cont-form" id="ih-cont-form" method="post">
 					<?php wp_nonce_field( 'immensive_contact_form', 'cf-nonce', false ); ?>
 					<div class="ih-field ih-field--hp" aria-hidden="true">
 						<label for="cf-website">Sito web</label>
@@ -144,6 +149,8 @@ get_header();
 
 		</div>
 	</section>
+
+	</main>
 
 	<?php get_template_part( 'template-parts/site-footer' ); ?>
 

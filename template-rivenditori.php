@@ -24,6 +24,7 @@ get_header();
 
 	<?php get_template_part( 'template-parts/site-header' ); ?>
 
+	<main id="contenuto">
 	<section class="ih-phero ih-phero--light ih-phero--riv" id="ih-hero">
 		<div class="ih-phero__bg" aria-hidden="true"></div>
 
@@ -161,6 +162,11 @@ get_header();
 	);
 	?>
 
+	</div><!-- .ih-flow -->
+	</main>
+
+	<?php get_template_part( 'template-parts/site-footer' ); ?>
+
 	<?php
 	get_template_part(
 		'template-parts/booking-modal',
@@ -182,10 +188,6 @@ get_header();
 		)
 	);
 	?>
-
-	<?php get_template_part( 'template-parts/site-footer' ); ?>
-
-	</div><!-- .ih-flow -->
 
 </div>
 
